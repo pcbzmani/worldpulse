@@ -35,7 +35,12 @@ logging.basicConfig(
 logger = logging.getLogger("worldpulse.evolve")
 
 DEFAULT_GRAPH_PATH = Path(__file__).resolve().parent.parent / "public" / "data" / "graph.json"
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+FALLBACK_MODELS: list[str] = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-2.5-flash-lite",
+]
 
 # Free, reliable global business, macro, markets, and geopolitical RSS feeds
 RSS_FEEDS: list[tuple[str, str]] = [
@@ -442,21 +447,41 @@ def extract_claims_with_gemini(
         )
 
     from google import genai
+    from google.genai import errors as genai_errors
     from google.genai import types
 
     client = genai.Client(api_key=api_key)
     prompt = build_extraction_prompt(articles, existing_nodes)
 
-    logger.info("Sending %d articles to Gemini model '%s'...", len(articles), model)
-    response = client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=CausalExtractionBatch,
-            temperature=0.15,
-        ),
-    )
+    candidate_models: list[str] = []
+    for m in [model, *FALLBACK_MODELS]:
+        if m and m not in candidate_models:
+            candidate_models.append(m)
+
+    response = None
+    last_error: Exception | None = None
+    for candidate in candidate_models:
+        try:
+            logger.info("Sending %d articles to Gemini model '%s'...", len(articles), candidate)
+            response = client.models.generate_content(
+                model=candidate,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=CausalExtractionBatch,
+                    temperature=0.15,
+                ),
+            )
+            break
+        except genai_errors.ClientError as exc:
+            last_error = exc
+            if getattr(exc, "code", None) == 404 or "NOT_FOUND" in str(exc):
+                logger.warning("Model '%s' unavailable (404), trying next fallback...", candidate)
+                continue
+            raise
+
+    if response is None:
+        raise RuntimeError(f"All Gemini models failed: {last_error}")
 
     raw_text = (response.text or "").strip()
     if not raw_text:
@@ -595,7 +620,7 @@ def parse_args() -> argparse.Namespace:
         "--model",
         type=str,
         default=DEFAULT_MODEL,
-        help="Gemini model name (default: gemini-2.5-flash)",
+        help="Gemini model name (default: gemini-3.5-flash-lite)",
     )
     parser.add_argument(
         "--max-articles",
