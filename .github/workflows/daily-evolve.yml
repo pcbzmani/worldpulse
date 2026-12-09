@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
@@ -70,18 +71,14 @@ jobs:
             curl -fsSL -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
             echo "Triggered Netlify build hook."
           else
-            echo "NETLIFY_BUILD_HOOK not set (relying on Git CD or GitHub Pages)."
+            echo "NETLIFY_BUILD_HOOK not set (using GitHub Pages auto-deploy)."
           fi
 
-  deploy-pages:
-    name: Build & Deploy to GitHub Pages
+  build-pages:
+    name: Build Frontend for GitHub Pages
     needs: evolve
     if: always() && (needs.evolve.result == 'success' || needs.evolve.result == 'skipped')
-    continue-on-error: true
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
@@ -108,6 +105,14 @@ jobs:
         with:
           path: dist
 
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
