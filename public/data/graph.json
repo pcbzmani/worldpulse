@@ -1,0 +1,535 @@
+{
+  "last_updated": "2026-12-09T06:00:00Z",
+  "nodes": [
+    {
+      "id": "fed_interest_rate",
+      "label": "Fed Interest Rate",
+      "category": "Policy",
+      "mentions": 14
+    },
+    {
+      "id": "us_inflation",
+      "label": "US Inflation (CPI)",
+      "category": "Macro",
+      "mentions": 12
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold Price",
+      "category": "Commodity",
+      "mentions": 10
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US Dollar Index (DXY)",
+      "category": "Currency",
+      "mentions": 10
+    },
+    {
+      "id": "tech_stocks",
+      "label": "Tech Stocks (Nasdaq)",
+      "category": "Equities",
+      "mentions": 11
+    },
+    {
+      "id": "crude_oil",
+      "label": "Crude Oil (Brent)",
+      "category": "Commodity",
+      "mentions": 10
+    },
+    {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
+      "mentions": 8
+    },
+    {
+      "id": "global_trade_tariffs",
+      "label": "Global Trade Tariffs",
+      "category": "Policy",
+      "mentions": 8
+    },
+    {
+      "id": "china_fiscal_stimulus",
+      "label": "China Fiscal Stimulus",
+      "category": "Policy",
+      "mentions": 8
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US 10Y Treasury Yields",
+      "category": "Macro",
+      "mentions": 7
+    },
+    {
+      "id": "semiconductor_supply",
+      "label": "Semiconductor Supply Chain",
+      "category": "Geopolitics",
+      "mentions": 6
+    },
+    {
+      "id": "emerging_market_equities",
+      "label": "Emerging Market Equities",
+      "category": "Equities",
+      "mentions": 6
+    },
+    {
+      "id": "copper_prices",
+      "label": "Copper Prices",
+      "category": "Commodity",
+      "mentions": 6
+    },
+    {
+      "id": "japanese_yen",
+      "label": "Japanese Yen (JPY)",
+      "category": "Currency",
+      "mentions": 6
+    },
+    {
+      "id": "boj_policy_rate",
+      "label": "Bank of Japan Policy Rate",
+      "category": "Policy",
+      "mentions": 5
+    },
+    {
+      "id": "european_natural_gas",
+      "label": "European Natural Gas (TTF)",
+      "category": "Commodity",
+      "mentions": 4
+    }
+  ],
+  "edges": [
+    {
+      "source": "fed_interest_rate",
+      "target": "gold_price",
+      "relation": "INVERSELY_IMPACTS",
+      "weight": 5,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Gold Surges Past Record Highs as Fed Signals Measured Rate Cut Cycle",
+          "url": "https://www.reuters.com/markets/commodities/gold-surges-fed-rate-cut-signals-2026-12-09/",
+          "summary": "Lower policy rate expectations reduced the opportunity cost of holding non-yielding bullion, triggering fresh institutional inflows into gold."
+        },
+        {
+          "date": "2026-12-06",
+          "headline": "Bullion Finds Support After Dovish Federal Reserve Commentary",
+          "url": "https://www.reuters.com/markets/commodities/bullion-support-dovish-fed-2026-12-06/",
+          "summary": "Fed officials hinted at easing restrictive policy if disinflation continues, lifting spot gold prices across Asian and European sessions."
+        },
+        {
+          "date": "2026-12-02",
+          "headline": "Precious Metals Climb as Rate-Cut Probabilities Reprice Higher",
+          "url": "https://www.ft.com/content/precious-metals-rate-cut-probabilities-2026-12-02",
+          "summary": "Futures markets priced in an additional 25 bps easing move, pushing spot gold up 1.4% on the day."
+        }
+      ]
+    },
+    {
+      "source": "fed_interest_rate",
+      "target": "us_dollar_index",
+      "relation": "DRIVES",
+      "weight": 5,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Dollar Index Softens as Yield Differentials Narrow on Fed Easing Bets",
+          "url": "https://www.reuters.com/markets/currencies/dollar-softens-fed-easing-bets-2026-12-09/",
+          "summary": "Expectations for lower US benchmark rates compressed rate spreads versus the euro and yen, weighing on the US Dollar Index."
+        },
+        {
+          "date": "2026-12-05",
+          "headline": "Hawkish Fed Dissent Briefly Lifts Greenback Across Major Pairs",
+          "url": "https://www.cnbc.com/2026/12/05/dollar-index-fed-dissent.html",
+          "summary": "Comments favoring a slower pace of rate cuts reinforced carry demand for the dollar against G10 currencies."
+        }
+      ]
+    },
+    {
+      "source": "us_dollar_index",
+      "target": "gold_price",
+      "relation": "INVERSELY_IMPACTS",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Weaker Greenback Accelerates Foreign Central Bank Gold Buying",
+          "url": "https://www.reuters.com/markets/commodities/weaker-dollar-boosts-gold-2026-12-09/",
+          "summary": "A 0.7% retreat in the US Dollar Index made dollar-denominated gold cheaper for overseas buyers, amplifying spot gains."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Dollar Rebound Caps Weekly Upside in Spot Gold",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-04/dollar-rebound-caps-gold",
+          "summary": "A brief rally in DXY above key technical resistance prompted profit-taking in gold futures."
+        }
+      ]
+    },
+    {
+      "source": "fed_interest_rate",
+      "target": "tech_stocks",
+      "relation": "INVERSELY_IMPACTS",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Nasdaq Extends Advance as Lower Borrowing Costs Lift AI Software Multiples",
+          "url": "https://www.cnbc.com/2026/12/09/nasdaq-rally-fed-rate-cuts.html",
+          "summary": "Long-duration growth and cloud software valuations expanded as traders priced in lower US benchmark rates through mid-2027."
+        },
+        {
+          "date": "2026-12-03",
+          "headline": "Mega-Cap Tech Stumbles After Fed Warns Policy May Stay Restrictive Longer",
+          "url": "https://www.reuters.com/markets/us/tech-stocks-slip-fed-policy-2026-12-03/",
+          "summary": "Higher-for-longer discount rate expectations pressured forward earnings multiples across semiconductor and cloud leaders."
+        }
+      ]
+    },
+    {
+      "source": "us_treasury_yields",
+      "target": "tech_stocks",
+      "relation": "PRESSURES",
+      "weight": 4,
+      "last_seen": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "headline": "Retreat in 10-Year Treasury Yield Fuels Broad Rebound in Cloud and Chipmakers",
+          "url": "https://www.ft.com/content/treasury-yield-drop-fuels-tech-rebound-2026-12-08",
+          "summary": "An 11 bps slide in benchmark 10-year yields eased valuation pressure on high-multiple technology equities."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Bond Sell-Off Lifts 10Y Yields, Dragging Growth Equities Lower",
+          "url": "https://www.reuters.com/markets/us/treasury-yields-pressure-tech-2026-12-04/",
+          "summary": "Rising real yields reduced the present value of distant cash flows, weighing heavily on the Nasdaq Composite."
+        }
+      ]
+    },
+    {
+      "source": "us_inflation",
+      "target": "fed_interest_rate",
+      "relation": "DRIVES",
+      "weight": 5,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Cooling Core CPI Clears Runway for Federal Reserve Policy Normalization",
+          "url": "https://www.reuters.com/markets/us/cooling-core-cpi-fed-path-2026-12-09/",
+          "summary": "Softer shelter and services inflation gave policymakers confidence that price pressures are converging toward the 2% target."
+        },
+        {
+          "date": "2026-12-01",
+          "headline": "Sticky Services Inflation Complicates Fed Rate Trajectory",
+          "url": "https://www.ft.com/content/sticky-services-inflation-fed-2026-12-01",
+          "summary": "Persistent wage-sensitive inflation components forced central bankers to keep benchmark rates elevated longer than markets anticipated."
+        }
+      ]
+    },
+    {
+      "source": "us_inflation",
+      "target": "us_treasury_yields",
+      "relation": "DRIVES",
+      "weight": 4,
+      "last_seen": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "headline": "Treasury Yields Edge Higher Ahead of Key CPI Print on Term-Premium Fears",
+          "url": "https://www.reuters.com/markets/rates-bonds/treasury-yields-edge-up-cpi-2026-12-07/",
+          "summary": "Bond investors demanded higher nominal compensation amid concerns that re-accelerating goods prices could erode real fixed-income returns."
+        },
+        {
+          "date": "2026-12-03",
+          "headline": "Breakeven Inflation Expectations Push 10-Year Treasury Yields Up",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/breakeven-inflation-pushes-yields",
+          "summary": "Market-implied five-year inflation expectations rose 6 bps, directly lifting benchmark Treasury yields."
+        }
+      ]
+    },
+    {
+      "source": "crude_oil",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 4,
+      "last_seen": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "headline": "Elevated Brent Crude Prices Filter Into Freight and Headline CPI Forecasts",
+          "url": "https://www.reuters.com/business/energy/brent-crude-headline-cpi-2026-12-08/",
+          "summary": "Economists revised near-term headline inflation estimates higher as sustained energy costs spilled over into airfare and logistics."
+        },
+        {
+          "date": "2026-12-02",
+          "headline": "Oil Spike Revives Headline Inflation Concerns Across G7 Economies",
+          "url": "https://www.ft.com/content/oil-spike-inflation-g7-2026-12-02",
+          "summary": "Higher refined fuel benchmarks lifted consumer energy sub-indices, threatening to stall disinflation progress."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DRIVES",
+      "weight": 5,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Brent Crude Jumps 2.8% as Red Sea Shipping Risks Escalate",
+          "url": "https://www.reuters.com/world/middle-east/brent-crude-red-sea-risks-2026-12-09/",
+          "summary": "Renewed maritime security alerts near key transit chokepoints added a geopolitical risk premium to crude oil futures."
+        },
+        {
+          "date": "2026-12-05",
+          "headline": "Oil Traders Price In Supply Disruption Risk Amid Regional Flare-Up",
+          "url": "https://www.cnbc.com/2026/12/05/oil-traders-middle-east-risk.html",
+          "summary": "Tanker rerouting and higher marine insurance premiums tightened prompt physical crude deliveries."
+        },
+        {
+          "date": "2026-12-01",
+          "headline": "Energy Markets Stay Volatile on Diplomatic Uncertainty in Middle East",
+          "url": "https://www.bbc.com/news/business/middle-east-energy-volatility-2026-12-01",
+          "summary": "Fears of supply-corridor bottlenecks kept Brent crude supported above technical averages."
+        }
+      ]
+    },
+    {
+      "source": "global_trade_tariffs",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Proposed Import Tariffs Raise Pass-Through Inflation Warnings From Retailers",
+          "url": "https://www.reuters.com/markets/us/import-tariffs-inflation-warnings-2026-12-09/",
+          "summary": "Major consumer goods importers signaled that newly proposed customs duties would be passed along to retail shelf prices in early 2027."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Trade Friction and Industrial Tariffs Threaten Goods Disinflation Trend",
+          "url": "https://www.ft.com/content/trade-tariffs-goods-disinflation-2026-12-04",
+          "summary": "Higher landed costs on electronics and industrial inputs introduced fresh upside risk to core goods CPI."
+        }
+      ]
+    },
+    {
+      "source": "global_trade_tariffs",
+      "target": "semiconductor_supply",
+      "relation": "DISRUPTS",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Expanded Chip Export Controls Force Foundries to Re-Route Packaging Logistics",
+          "url": "https://www.reuters.com/technology/chip-export-controls-foundry-supply-2026-12-09/",
+          "summary": "Tighter cross-border licensing on advanced lithography and AI accelerators lengthened lead times across Asian assembly hubs."
+        },
+        {
+          "date": "2026-12-06",
+          "headline": "Hardware Makers Build Buffer Inventories Ahead of Planned Electronics Tariffs",
+          "url": "https://www.ft.com/content/hardware-buffer-inventories-tariffs-2026-12-06",
+          "summary": "Server and smartphone OEMs pulled forward silicon orders, creating short-term bottlenecks in specialty substrates."
+        }
+      ]
+    },
+    {
+      "source": "semiconductor_supply",
+      "target": "tech_stocks",
+      "relation": "SUPPORTS",
+      "weight": 3,
+      "last_seen": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "headline": "Taiwan Foundry Yield Breakthrough Lifts AI Chipmakers and Cloud Hyperscalers",
+          "url": "https://www.cnbc.com/2026/12/08/foundry-yield-breakthrough-ai-chipmakers.html",
+          "summary": "Higher wafer output for next-generation 2nm accelerators alleviated supply constraints, boosting forward revenue guidance across the Nasdaq."
+        },
+        {
+          "date": "2026-12-03",
+          "headline": "HBM Memory Capacity Expansion Reassures Data Center Investors",
+          "url": "https://www.reuters.com/technology/hbm-memory-capacity-data-centers-2026-12-03/",
+          "summary": "Accelerated high-bandwidth memory deliveries eased bottleneck concerns for major AI cloud deployments."
+        }
+      ]
+    },
+    {
+      "source": "china_fiscal_stimulus",
+      "target": "copper_prices",
+      "relation": "DRIVES",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Copper Hits 4-Month High After Beijing Unveils Grid and EV Infrastructure Package",
+          "url": "https://www.reuters.com/markets/commodities/copper-high-beijing-grid-stimulus-2026-12-09/",
+          "summary": "Targeted fiscal spending on ultra-high-voltage power grids and urban transit boosted physical copper restocking across Shanghai warehouses."
+        },
+        {
+          "date": "2026-12-05",
+          "headline": "Base Metals Rally on Expectations of Expanded Chinese Provincial Bond Quotas",
+          "url": "https://www.ft.com/content/base-metals-china-provincial-bonds-2026-12-05",
+          "summary": "Anticipation of fresh construction and industrial upgrading subsidies lifted LME copper futures by 2.1%."
+        }
+      ]
+    },
+    {
+      "source": "china_fiscal_stimulus",
+      "target": "emerging_market_equities",
+      "relation": "SUPPORTS",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Emerging Market Stocks Post Best Week Since October on China Policy Support",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-09/em-stocks-rally-china-stimulus",
+          "summary": "Improved Chinese domestic demand outlook drew foreign ETF inflows into Asian and Latin American commodity-exporting equity markets."
+        },
+        {
+          "date": "2026-12-06",
+          "headline": "Asian Bourses Climb as Beijing Signals Targeted Consumer Subsidies",
+          "url": "https://www.cnbc.com/2026/12/06/asian-markets-china-consumer-subsidies.html",
+          "summary": "Pro-growth fiscal commitments lifted Hong Kong tech and regional industrial exporters."
+        }
+      ]
+    },
+    {
+      "source": "us_dollar_index",
+      "target": "emerging_market_equities",
+      "relation": "PRESSURES",
+      "weight": 3,
+      "last_seen": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "headline": "Retreating US Dollar Gives Emerging Market Currencies and Equities Breathing Room",
+          "url": "https://www.reuters.com/markets/emerging/weaker-dollar-boosts-em-assets-2026-12-08/",
+          "summary": "A softer greenback eased dollar-debt servicing pressures for developing economies, sparking cross-border equity inflows."
+        },
+        {
+          "date": "2026-12-03",
+          "headline": "Stronger Greenback Triggers Outflows From Emerging Market Bond and Equity Funds",
+          "url": "https://www.ft.com/content/strong-dollar-em-outflows-2026-12-03",
+          "summary": "Dollar appreciation tightened global financial conditions and weighed on developing-market risk appetite."
+        }
+      ]
+    },
+    {
+      "source": "boj_policy_rate",
+      "target": "japanese_yen",
+      "relation": "DRIVES",
+      "weight": 4,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "Yen Strengthens Past 147 per Dollar After Bank of Japan Signals Gradual Rate Hike",
+          "url": "https://www.reuters.com/markets/asia/yen-strengthens-boj-rate-hike-signal-2026-12-09/",
+          "summary": "Stronger spring wage negotiations gave the Bank of Japan room to tighten policy further, narrowing the US-Japan interest rate gap."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Japanese Currency Firms as Tokyo Core Inflation Tops BoJ Forecasts",
+          "url": "https://www.bbc.com/news/business/tokyo-inflation-yen-firms-2026-12-04",
+          "summary": "Upside inflation surprises boosted market odds of an upcoming BoJ hike, propelling yen buying."
+        }
+      ]
+    },
+    {
+      "source": "japanese_yen",
+      "target": "tech_stocks",
+      "relation": "INVERSELY_IMPACTS",
+      "weight": 3,
+      "last_seen": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "headline": "Sharp Yen Rally Sparks Modest Carry-Trade Unwind Across High-Beta Tech Shares",
+          "url": "https://www.cnbc.com/2026/12/08/yen-rally-carry-trade-tech-stocks.html",
+          "summary": "A rapid appreciation in the yen forced leveraged macro funds to trim yen-funded positions in crowded US technology momentum trades."
+        },
+        {
+          "date": "2026-12-02",
+          "headline": "Stabilizing Yen Calms Global Carry-Trade Jitters, Supporting Nasdaq Futures",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/stable-yen-calms-carry-trade-nasdaq",
+          "summary": "Orderly FX moves reduced forced deleveraging risk across global growth equities."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "european_natural_gas",
+      "relation": "DISRUPTS",
+      "weight": 3,
+      "last_seen": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "headline": "European TTF Natural Gas Jumps 4.5% as Qatar LNG Tankers Reroute Around Cape",
+          "url": "https://www.reuters.com/business/energy/european-gas-jumps-lng-reroute-2026-12-09/",
+          "summary": "Longer voyage times for Qatari liquefied natural gas shipments tightened winter European storage replenishment margins."
+        },
+        {
+          "date": "2026-12-05",
+          "headline": "Cold Snap and Maritime Risk Premiums Push European Gas Benchmarks Higher",
+          "url": "https://www.ft.com/content/european-gas-maritime-risk-2026-12-05",
+          "summary": "Elevated transit risks in Middle Eastern shipping lanes compounded seasonal winter heating demand across northern Europe."
+        }
+      ]
+    },
+    {
+      "source": "copper_prices",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 3,
+      "last_seen": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "headline": "Surging Industrial Metals Lift Manufacturing Input Prices and Producer Inflation",
+          "url": "https://www.reuters.com/markets/us/copper-rally-lifts-input-inflation-2026-12-07/",
+          "summary": "Higher copper and electrical component costs raised input price sub-indices for US industrial manufacturers and grid contractors."
+        },
+        {
+          "date": "2026-12-02",
+          "headline": "Commodity Rebound Poses Fresh Upside Risk to Core Goods PPI",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/commodity-rebound-core-goods-ppi",
+          "summary": "Sustained strength in industrial metals began feeding through to factory gate pricing surveys."
+        }
+      ]
+    },
+    {
+      "source": "china_fiscal_stimulus",
+      "target": "crude_oil",
+      "relation": "SUPPORTS",
+      "weight": 3,
+      "last_seen": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "headline": "Chinese Refinery Run Rates Rebound Following Fiscal Push, Underpinning Brent Crude",
+          "url": "https://www.reuters.com/business/energy/china-refinery-runs-support-brent-2026-12-08/",
+          "summary": "Higher transport fuel and petrochemical demand projections from China's stimulus package helped offset non-OPEC supply growth."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "OPEC+ Analysts Cite Chinese Stimulus as Key Pillar for 2027 Oil Demand",
+          "url": "https://www.cnbc.com/2026/12/04/opec-china-stimulus-oil-demand.html",
+          "summary": "Energy forecasters upgraded Asian crude import growth assumptions after Beijing expanded infrastructure lending."
+        }
+      ]
+    }
+  ]
+}

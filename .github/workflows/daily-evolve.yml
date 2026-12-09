@@ -1,0 +1,113 @@
+name: WorldPulse Daily News & Deploy
+
+on:
+  schedule:
+    # Run daily at 06:00 UTC to fetch fresh global news and evolve the causal graph
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: worldpulse-daily
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    name: Fetch Daily News & Evolve Graph
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Run daily causal news extraction pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is not configured in repository settings."
+            exit 1
+          fi
+          python pipeline/evolve.py
+
+      - name: Commit updated graph.json to main
+        run: |
+          git config user.name "worldpulse-bot[bot]"
+          git config user.email "worldpulse-bot[bot]@users.noreply.github.com"
+          if git diff --quiet public/data/graph.json; then
+            echo "No changes to public/data/graph.json."
+          else
+            git add public/data/graph.json
+            git commit -m "chore(data): daily causal news update ($(date -u +'%Y-%m-%d'))"
+            git push origin HEAD:main
+          fi
+
+      - name: Trigger Netlify production rebuild (optional build hook)
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -n "$NETLIFY_BUILD_HOOK" ]; then
+            curl -fsSL -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+            echo "Triggered Netlify build hook."
+          else
+            echo "NETLIFY_BUILD_HOOK not set (relying on Git CD or GitHub Pages)."
+          fi
+
+  deploy-pages:
+    name: Build & Deploy to GitHub Pages
+    needs: evolve
+    if: always() && (needs.evolve.result == 'success' || needs.evolve.result == 'skipped')
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
