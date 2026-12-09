@@ -16,6 +16,7 @@ import logging
 import os
 import re
 import sys
+import time
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -40,6 +41,7 @@ FALLBACK_MODELS: list[str] = [
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
     "gemini-2.5-flash-lite",
+    "gemini-3-flash-preview",
 ]
 
 # Free, reliable global business, macro, markets, and geopolitical RSS feeds
@@ -460,25 +462,66 @@ def extract_claims_with_gemini(
 
     response = None
     last_error: Exception | None = None
+    retry_delays = (5, 15)
+
     for candidate in candidate_models:
-        try:
-            logger.info("Sending %d articles to Gemini model '%s'...", len(articles), candidate)
-            response = client.models.generate_content(
-                model=candidate,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=CausalExtractionBatch,
-                    temperature=0.15,
-                ),
-            )
+        for attempt in range(len(retry_delays) + 1):
+            try:
+                logger.info(
+                    "Sending %d articles to Gemini model '%s' (attempt %d/%d)...",
+                    len(articles),
+                    candidate,
+                    attempt + 1,
+                    len(retry_delays) + 1,
+                )
+                response = client.models.generate_content(
+                    model=candidate,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=CausalExtractionBatch,
+                        temperature=0.15,
+                    ),
+                )
+                logger.info("Received structured extraction response from '%s'.", candidate)
+                break
+            except genai_errors.APIError as exc:
+                last_error = exc
+                status_code = getattr(exc, "code", None)
+                err_str = str(exc)
+
+                if status_code == 404 or "NOT_FOUND" in err_str:
+                    logger.warning(
+                        "Model '%s' unavailable (404), trying next fallback...", candidate
+                    )
+                    break
+
+                is_transient = (
+                    status_code in (429, 500, 502, 503, 504)
+                    or "UNAVAILABLE" in err_str
+                    or "RESOURCE_EXHAUSTED" in err_str
+                )
+                if is_transient:
+                    if attempt < len(retry_delays):
+                        delay = retry_delays[attempt]
+                        logger.warning(
+                            "Transient API error (%s) on '%s'; retrying in %ds...",
+                            status_code,
+                            candidate,
+                            delay,
+                        )
+                        time.sleep(delay)
+                        continue
+                    logger.warning(
+                        "Model '%s' remained unavailable after retries; trying next fallback...",
+                        candidate,
+                    )
+                    break
+
+                raise
+
+        if response is not None:
             break
-        except genai_errors.ClientError as exc:
-            last_error = exc
-            if getattr(exc, "code", None) == 404 or "NOT_FOUND" in str(exc):
-                logger.warning("Model '%s' unavailable (404), trying next fallback...", candidate)
-                continue
-            raise
 
     if response is None:
         raise RuntimeError(f"All Gemini models failed: {last_error}")
