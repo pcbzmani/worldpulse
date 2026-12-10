@@ -1,29 +1,29 @@
 {
-  "last_updated": "2026-12-09T19:16:50Z",
+  "last_updated": "2026-12-10T21:51:03Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 17
+      "mentions": 18
     },
     {
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 13
+      "mentions": 14
     },
     {
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
-      "mentions": 12
+      "mentions": 13
     },
     {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 10
+      "mentions": 11
     },
     {
       "id": "gold_price",
@@ -202,6 +202,33 @@
       ]
     },
     {
+      "source": "crude_oil",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 5,
+      "last_seen": "2026-12-10",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "headline": "US inflation steady at 3.7% - here's what is happening with prices",
+          "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
+          "summary": "Lower petrol prices contributed to easing US inflation in November."
+        },
+        {
+          "date": "2026-12-08",
+          "headline": "Elevated Brent Crude Prices Filter Into Freight and Headline CPI Forecasts",
+          "url": "https://www.reuters.com/business/energy/brent-crude-headline-cpi-2026-12-08/",
+          "summary": "Economists revised near-term headline inflation estimates higher as sustained energy costs spilled over into airfare and logistics."
+        },
+        {
+          "date": "2026-12-02",
+          "headline": "Oil Spike Revives Headline Inflation Concerns Across G7 Economies",
+          "url": "https://www.ft.com/content/oil-spike-inflation-g7-2026-12-02",
+          "summary": "Higher refined fuel benchmarks lifted consumer energy sub-indices, threatening to stall disinflation progress."
+        }
+      ]
+    },
+    {
       "source": "us_inflation",
       "target": "us_treasury_yields",
       "relation": "DRIVES",
@@ -219,27 +246,6 @@
           "headline": "Breakeven Inflation Expectations Push 10-Year Treasury Yields Up",
           "url": "https://www.bloomberg.com/news/articles/2026-12-03/breakeven-inflation-pushes-yields",
           "summary": "Market-implied five-year inflation expectations rose 6 bps, directly lifting benchmark Treasury yields."
-        }
-      ]
-    },
-    {
-      "source": "crude_oil",
-      "target": "us_inflation",
-      "relation": "DRIVES",
-      "weight": 4,
-      "last_seen": "2026-12-08",
-      "history": [
-        {
-          "date": "2026-12-08",
-          "headline": "Elevated Brent Crude Prices Filter Into Freight and Headline CPI Forecasts",
-          "url": "https://www.reuters.com/business/energy/brent-crude-headline-cpi-2026-12-08/",
-          "summary": "Economists revised near-term headline inflation estimates higher as sustained energy costs spilled over into airfare and logistics."
-        },
-        {
-          "date": "2026-12-02",
-          "headline": "Oil Spike Revives Headline Inflation Concerns Across G7 Economies",
-          "url": "https://www.ft.com/content/oil-spike-inflation-g7-2026-12-02",
-          "summary": "Higher refined fuel benchmarks lifted consumer energy sub-indices, threatening to stall disinflation progress."
         }
       ]
     },
@@ -541,9 +547,15 @@
       "source": "fed_interest_rate",
       "target": "tech_stocks",
       "relation": "PRESSURES",
-      "weight": 1,
-      "last_seen": "2026-12-09",
+      "weight": 2,
+      "last_seen": "2026-12-10",
       "history": [
+        {
+          "date": "2026-12-10",
+          "headline": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
+          "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories",
+          "summary": "Hawkish Federal Reserve interest rate hikes are increasing borrowing costs and choking off debt lifelines for tech and AI sectors, putting downward pressure on equities."
+        },
         {
           "date": "2026-12-09",
           "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
