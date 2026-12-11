@@ -1,29 +1,29 @@
 {
-  "last_updated": "2026-12-10T21:51:03Z",
+  "last_updated": "2026-12-11T22:45:44Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 18
+      "mentions": 20
     },
     {
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 14
+      "mentions": 15
     },
     {
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
-      "mentions": 13
+      "mentions": 14
     },
     {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 11
+      "mentions": 12
     },
     {
       "id": "gold_price",
@@ -38,6 +38,12 @@
       "mentions": 10
     },
     {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
+      "mentions": 9
+    },
+    {
       "id": "china_fiscal_stimulus",
       "label": "China Fiscal Stimulus",
       "category": "Policy",
@@ -47,12 +53,6 @@
       "id": "global_trade_tariffs",
       "label": "Global Trade Tariffs",
       "category": "Policy",
-      "mentions": 8
-    },
-    {
-      "id": "middle_east_tensions",
-      "label": "Middle East Tensions",
-      "category": "Geopolitics",
       "mentions": 8
     },
     {
@@ -103,9 +103,15 @@
       "source": "us_inflation",
       "target": "fed_interest_rate",
       "relation": "DRIVES",
-      "weight": 6,
-      "last_seen": "2026-12-09",
+      "weight": 7,
+      "last_seen": "2026-12-10",
       "history": [
+        {
+          "date": "2026-12-10",
+          "headline": "U.S. consumer prices dip in November, but annual rate still 3.7%",
+          "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
+          "summary": "Persistent annual inflation readings at 3.7% continue to justify the Federal Reserve's restrictive interest rate stance."
+        },
         {
           "date": "2026-12-09",
           "headline": "Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict",
@@ -547,9 +553,15 @@
       "source": "fed_interest_rate",
       "target": "tech_stocks",
       "relation": "PRESSURES",
-      "weight": 2,
-      "last_seen": "2026-12-10",
+      "weight": 3,
+      "last_seen": "2026-12-11",
       "history": [
+        {
+          "date": "2026-12-11",
+          "headline": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week",
+          "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
+          "summary": "Federal Reserve defense of interest rate hikes despite market wobbles put downward pressure on broader equity markets and technology shares."
+        },
         {
           "date": "2026-12-10",
           "headline": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
@@ -576,6 +588,21 @@
           "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
           "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
           "summary": "Expectations and announcements of Federal Reserve interest rate hikes drive sovereign bond yields higher as monetary policy tightens."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-11",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "headline": "Oil price falls to lowest since August on US-Iran war peace hopes",
+          "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+          "summary": "Easing geopolitical hostilities and peace hopes in the Middle East reduced supply disruption fears, pushing crude oil prices down."
         }
       ]
     }
