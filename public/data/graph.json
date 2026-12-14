@@ -1,11 +1,17 @@
 {
-  "last_updated": "2026-12-11T22:45:44Z",
+  "last_updated": "2026-12-14T19:27:24Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 20
+      "mentions": 21
+    },
+    {
+      "id": "tech_stocks",
+      "label": "Tech Stocks (Nasdaq)",
+      "category": "Equities",
+      "mentions": 15
     },
     {
       "id": "us_inflation",
@@ -14,16 +20,10 @@
       "mentions": 15
     },
     {
-      "id": "tech_stocks",
-      "label": "Tech Stocks (Nasdaq)",
-      "category": "Equities",
-      "mentions": 14
-    },
-    {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 12
+      "mentions": 13
     },
     {
       "id": "gold_price",
@@ -32,16 +32,16 @@
       "mentions": 10
     },
     {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
+      "mentions": 10
+    },
+    {
       "id": "us_dollar_index",
       "label": "US Dollar Index (DXY)",
       "category": "Currency",
       "mentions": 10
-    },
-    {
-      "id": "middle_east_tensions",
-      "label": "Middle East Tensions",
-      "category": "Geopolitics",
-      "mentions": 9
     },
     {
       "id": "china_fiscal_stimulus",
@@ -424,6 +424,39 @@
       ]
     },
     {
+      "source": "fed_interest_rate",
+      "target": "tech_stocks",
+      "relation": "PRESSURES",
+      "weight": 4,
+      "last_seen": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "headline": "Stocks’ comeback attempt fails as S&P 500 retreats with tech and banks lower: Live updates",
+          "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
+          "summary": "Rising capital costs and financial sector pressures weighed on technology stocks as market momentum faded."
+        },
+        {
+          "date": "2026-12-11",
+          "headline": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week",
+          "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
+          "summary": "Federal Reserve defense of interest rate hikes despite market wobbles put downward pressure on broader equity markets and technology shares."
+        },
+        {
+          "date": "2026-12-10",
+          "headline": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
+          "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories",
+          "summary": "Hawkish Federal Reserve interest rate hikes are increasing borrowing costs and choking off debt lifelines for tech and AI sectors, putting downward pressure on equities."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
+          "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+          "summary": "Higher benchmark interest rates increase borrowing costs and discount future earnings, putting downward pressure on equity markets."
+        }
+      ]
+    },
+    {
       "source": "copper_prices",
       "target": "us_inflation",
       "relation": "DRIVES",
@@ -551,33 +584,6 @@
     },
     {
       "source": "fed_interest_rate",
-      "target": "tech_stocks",
-      "relation": "PRESSURES",
-      "weight": 3,
-      "last_seen": "2026-12-11",
-      "history": [
-        {
-          "date": "2026-12-11",
-          "headline": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week",
-          "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
-          "summary": "Federal Reserve defense of interest rate hikes despite market wobbles put downward pressure on broader equity markets and technology shares."
-        },
-        {
-          "date": "2026-12-10",
-          "headline": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
-          "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories",
-          "summary": "Hawkish Federal Reserve interest rate hikes are increasing borrowing costs and choking off debt lifelines for tech and AI sectors, putting downward pressure on equities."
-        },
-        {
-          "date": "2026-12-09",
-          "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
-          "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
-          "summary": "Higher benchmark interest rates increase borrowing costs and discount future earnings, putting downward pressure on equity markets."
-        }
-      ]
-    },
-    {
-      "source": "fed_interest_rate",
       "target": "us_treasury_yields",
       "relation": "DRIVES",
       "weight": 1,
@@ -603,6 +609,21 @@
           "headline": "Oil price falls to lowest since August on US-Iran war peace hopes",
           "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
           "summary": "Easing geopolitical hostilities and peace hopes in the Middle East reduced supply disruption fears, pushing crude oil prices down."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DISRUPTS",
+      "weight": 1,
+      "last_seen": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
         }
       ]
     }
