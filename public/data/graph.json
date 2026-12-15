@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T19:27:24Z",
+  "last_updated": "2026-12-15T00:14:11Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -11,7 +11,7 @@
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
-      "mentions": 15
+      "mentions": 16
     },
     {
       "id": "us_inflation",
@@ -44,22 +44,28 @@
       "mentions": 10
     },
     {
+      "id": "global_trade_tariffs",
+      "label": "Global Trade Tariffs",
+      "category": "Policy",
+      "mentions": 9
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US 10Y Treasury Yields",
+      "category": "Macro",
+      "mentions": 9
+    },
+    {
       "id": "china_fiscal_stimulus",
       "label": "China Fiscal Stimulus",
       "category": "Policy",
       "mentions": 8
     },
     {
-      "id": "global_trade_tariffs",
-      "label": "Global Trade Tariffs",
-      "category": "Policy",
-      "mentions": 8
-    },
-    {
-      "id": "us_treasury_yields",
-      "label": "US 10Y Treasury Yields",
-      "category": "Macro",
-      "mentions": 8
+      "id": "semiconductor_supply",
+      "label": "Semiconductor Supply Chain",
+      "category": "Geopolitics",
+      "mentions": 7
     },
     {
       "id": "copper_prices",
@@ -77,12 +83,6 @@
       "id": "japanese_yen",
       "label": "Japanese Yen (JPY)",
       "category": "Currency",
-      "mentions": 6
-    },
-    {
-      "id": "semiconductor_supply",
-      "label": "Semiconductor Supply Chain",
-      "category": "Geopolitics",
       "mentions": 6
     },
     {
@@ -235,6 +235,33 @@
       ]
     },
     {
+      "source": "global_trade_tariffs",
+      "target": "semiconductor_supply",
+      "relation": "DISRUPTS",
+      "weight": 5,
+      "last_seen": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "headline": "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
+          "url": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
+          "summary": "Proposed export curbs and trade restrictions threaten to disrupt crucial semiconductor supply chains and equipment sales to China."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Expanded Chip Export Controls Force Foundries to Re-Route Packaging Logistics",
+          "url": "https://www.reuters.com/technology/chip-export-controls-foundry-supply-2026-12-09/",
+          "summary": "Tighter cross-border licensing on advanced lithography and AI accelerators lengthened lead times across Asian assembly hubs."
+        },
+        {
+          "date": "2026-12-06",
+          "headline": "Hardware Makers Build Buffer Inventories Ahead of Planned Electronics Tariffs",
+          "url": "https://www.ft.com/content/hardware-buffer-inventories-tariffs-2026-12-06",
+          "summary": "Server and smartphone OEMs pulled forward silicon orders, creating short-term bottlenecks in specialty substrates."
+        }
+      ]
+    },
+    {
       "source": "us_inflation",
       "target": "us_treasury_yields",
       "relation": "DRIVES",
@@ -357,27 +384,6 @@
           "headline": "Mega-Cap Tech Stumbles After Fed Warns Policy May Stay Restrictive Longer",
           "url": "https://www.reuters.com/markets/us/tech-stocks-slip-fed-policy-2026-12-03/",
           "summary": "Higher-for-longer discount rate expectations pressured forward earnings multiples across semiconductor and cloud leaders."
-        }
-      ]
-    },
-    {
-      "source": "global_trade_tariffs",
-      "target": "semiconductor_supply",
-      "relation": "DISRUPTS",
-      "weight": 4,
-      "last_seen": "2026-12-09",
-      "history": [
-        {
-          "date": "2026-12-09",
-          "headline": "Expanded Chip Export Controls Force Foundries to Re-Route Packaging Logistics",
-          "url": "https://www.reuters.com/technology/chip-export-controls-foundry-supply-2026-12-09/",
-          "summary": "Tighter cross-border licensing on advanced lithography and AI accelerators lengthened lead times across Asian assembly hubs."
-        },
-        {
-          "date": "2026-12-06",
-          "headline": "Hardware Makers Build Buffer Inventories Ahead of Planned Electronics Tariffs",
-          "url": "https://www.ft.com/content/hardware-buffer-inventories-tariffs-2026-12-06",
-          "summary": "Server and smartphone OEMs pulled forward silicon orders, creating short-term bottlenecks in specialty substrates."
         }
       ]
     },
@@ -624,6 +630,21 @@
           "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
           "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
           "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
+        }
+      ]
+    },
+    {
+      "source": "tech_stocks",
+      "target": "us_treasury_yields",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "headline": "Stock-market selloff is nearing a critical breaking point, as analysts see few signs of imminent rebound ahead",
+          "url": "https://www.marketwatch.com/story/stock-market-selloff-is-nearing-a-critical-breaking-point-as-analysts-see-few-signs-of-imminent-rebound-ahead-b7e7ef52?mod=mw_rss_topstories",
+          "summary": "Broad equity selloffs and rising capital costs create headwinds for technology valuations and broader market stability."
         }
       ]
     }
