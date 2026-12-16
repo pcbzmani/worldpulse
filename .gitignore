@@ -1,7 +1,10 @@
 # Node
 node_modules/
 dist/
+coverage/
 *.local
+*.tsbuildinfo
+*.log
 .netlify/
 
 # Python

@@ -12,6 +12,7 @@ import {
   formatShortDate,
   getCategoryStyle,
   getRelationStyle,
+  isSafeHttpUrl,
   type NewsStoryItem,
 } from '../types/graph';
 
@@ -69,6 +70,7 @@ export function NewsFeedView({
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
+                aria-pressed={!hasActiveFilters}
                 onClick={onResetFilters}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                   !hasActiveFilters
@@ -86,6 +88,7 @@ export function NewsFeedView({
                   <button
                     key={cat}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => onToggleCategory(cat)}
                     className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition"
                     style={{
@@ -132,6 +135,7 @@ export function NewsFeedView({
                 <button
                   key={rel}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => onToggleRelation(rel)}
                   className="flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono-tech text-[10px] font-medium transition"
                   style={{
@@ -229,120 +233,136 @@ export function NewsFeedView({
                 >
                   {dayStories.map((story) => {
                     const isSelected = story.id === selectedStoryId;
-                    const srcStyle = getCategoryStyle(story.sourceCategory);
-                    const tgtStyle = getCategoryStyle(story.targetCategory);
-                    const relStyle = getRelationStyle(story.relation);
+                    const hasSafeUrl = isSafeHttpUrl(story.url);
 
                     return (
                       <article
                         key={story.id}
-                        onClick={() => onSelectStory(story)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            onSelectStory(story);
-                          }
-                        }}
-                        className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border p-4 transition duration-150 ${
+                        className={`group relative flex flex-col justify-between rounded-2xl border p-4 transition duration-150 ${
                           isSelected
                             ? 'border-cyan-400/70 bg-[#0D162B] shadow-[0_0_28px_rgba(34,211,238,0.14)] ring-1 ring-cyan-400/30'
                             : 'border-slate-800/90 bg-[#0B1120]/80 hover:border-slate-700 hover:bg-[#0E1629]'
                         }`}
                       >
-                        <div>
-                          {/* Publisher + Signal Meta */}
-                          <div className="mb-2.5 flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <span className="rounded-md border border-slate-700/80 bg-slate-800/80 px-2 py-0.5 text-[11px] font-semibold text-slate-200">
-                                {story.publisher}
+                        {/* Publisher + Signal Meta + External Source Link (sibling to card button) */}
+                        <div className="mb-2.5 flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-md border border-slate-700/80 bg-slate-800/80 px-2 py-0.5 text-[11px] font-semibold text-slate-200">
+                              {story.publisher}
+                            </span>
+                            <span className="font-mono-tech text-[10px] text-slate-500">
+                              {story.weight}× corroborated
+                            </span>
+                            {story.causalLinks.length > 1 && (
+                              <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.2 font-mono-tech text-[10px] text-cyan-300">
+                                {story.causalLinks.length} causal links
                               </span>
-                              <span className="font-mono-tech text-[10px] text-slate-500">
-                                {story.weight}× corroborated
-                              </span>
-                            </div>
+                            )}
+                          </div>
 
+                          {hasSafeUrl && (
                             <a
                               href={story.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
                               title="Open original article"
-                              className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-slate-400 transition hover:bg-slate-800 hover:text-cyan-300"
+                              aria-label={`Open original article: ${story.headline}`}
+                              className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-slate-400 transition hover:bg-slate-800 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
                             >
                               <ExternalLink className="h-3.5 w-3.5" />
                             </a>
-                          </div>
-
-                          {/* Headline & Summary */}
-                          <h3
-                            className={`font-display text-[15px] font-semibold leading-snug transition ${
-                              isSelected
-                                ? 'text-cyan-100'
-                                : 'text-slate-100 group-hover:text-cyan-200'
-                            }`}
-                          >
-                            {story.headline}
-                          </h3>
-                          <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                            {story.summary}
-                          </p>
+                          )}
                         </div>
 
-                        {/* Causal Chain Pill Footer */}
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
-                          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span
-                              className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium"
-                              style={{
-                                backgroundColor: srcStyle.badgeBg,
-                                borderColor: srcStyle.badgeBorder,
-                                color: srcStyle.text,
-                              }}
+                        {/* Main Interactive Story Button */}
+                        <button
+                          type="button"
+                          onClick={() => onSelectStory(story)}
+                          aria-pressed={isSelected}
+                          className="flex flex-1 cursor-pointer flex-col justify-between rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+                        >
+                          <div>
+                            <h3
+                              className={`font-display text-[15px] font-semibold leading-snug transition ${
+                                isSelected
+                                  ? 'text-cyan-100'
+                                  : 'text-slate-100 group-hover:text-cyan-200'
+                              }`}
                             >
-                              <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: srcStyle.color }}
-                              />
-                              {story.sourceLabel}
-                            </span>
-
-                            <span
-                              className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-semibold"
-                              style={{ color: relStyle.color }}
-                            >
-                              {relStyle.shortLabel}
-                              <ArrowRight className="h-3 w-3" />
-                            </span>
-
-                            <span
-                              className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium"
-                              style={{
-                                backgroundColor: tgtStyle.badgeBg,
-                                borderColor: tgtStyle.badgeBorder,
-                                color: tgtStyle.text,
-                              }}
-                            >
-                              <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: tgtStyle.color }}
-                              />
-                              {story.targetLabel}
-                            </span>
+                              {story.headline}
+                            </h3>
+                            <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                              {story.summary}
+                            </p>
                           </div>
 
-                          <span
-                            className={`inline-flex items-center gap-1 font-mono-tech text-[10px] font-semibold transition ${
-                              isSelected
-                                ? 'text-cyan-300'
-                                : 'text-slate-400 group-hover:text-cyan-300'
-                            }`}
-                          >
-                            <Network className="h-3 w-3" />
-                            {isSelected ? 'Graph Open' : 'Causal Graph'}
-                          </span>
-                        </div>
+                          {/* Causal Chain Pill Footer (shows all causal links backed by this article) */}
+                          <div className="mt-4 flex w-full flex-wrap items-end justify-between gap-2 border-t border-slate-800/80 pt-3">
+                            <div className="flex flex-col gap-1.5">
+                              {story.causalLinks.map((link) => {
+                                const srcStyle = getCategoryStyle(link.sourceCategory);
+                                const tgtStyle = getCategoryStyle(link.targetCategory);
+                                const relStyle = getRelationStyle(link.relation);
+
+                                return (
+                                  <div
+                                    key={link.edgeKey}
+                                    className="flex flex-wrap items-center gap-1.5 text-[11px]"
+                                  >
+                                    <span
+                                      className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium"
+                                      style={{
+                                        backgroundColor: srcStyle.badgeBg,
+                                        borderColor: srcStyle.badgeBorder,
+                                        color: srcStyle.text,
+                                      }}
+                                    >
+                                      <span
+                                        className="h-1.5 w-1.5 rounded-full"
+                                        style={{ backgroundColor: srcStyle.color }}
+                                      />
+                                      {link.sourceLabel}
+                                    </span>
+
+                                    <span
+                                      className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-semibold"
+                                      style={{ color: relStyle.color }}
+                                    >
+                                      {relStyle.shortLabel}
+                                      <ArrowRight className="h-3 w-3" />
+                                    </span>
+
+                                    <span
+                                      className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium"
+                                      style={{
+                                        backgroundColor: tgtStyle.badgeBg,
+                                        borderColor: tgtStyle.badgeBorder,
+                                        color: tgtStyle.text,
+                                      }}
+                                    >
+                                      <span
+                                        className="h-1.5 w-1.5 rounded-full"
+                                        style={{ backgroundColor: tgtStyle.color }}
+                                      />
+                                      {link.targetLabel}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            <span
+                              className={`inline-flex shrink-0 items-center gap-1 font-mono-tech text-[10px] font-semibold transition ${
+                                isSelected
+                                  ? 'text-cyan-300'
+                                  : 'text-slate-400 group-hover:text-cyan-300'
+                              }`}
+                            >
+                              <Network className="h-3 w-3" />
+                              {isSelected ? 'Graph Open' : 'Causal Graph'}
+                            </span>
+                          </div>
+                        </button>
                       </article>
                     );
                   })}
@@ -350,6 +370,19 @@ export function NewsFeedView({
               </section>
             ))
           )}
+
+          {/* Subtle Portfolio Attribution Footer */}
+          <footer className="border-t border-slate-800/70 pt-5 pb-2 text-center text-xs text-slate-500">
+            Built by{' '}
+            <a
+              href="https://manikandanmuthiah.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-400 underline decoration-slate-700 underline-offset-4 transition hover:text-cyan-300 hover:decoration-cyan-400/60"
+            >
+              Manikandan Muthiah
+            </a>
+          </footer>
         </div>
       </div>
     </div>

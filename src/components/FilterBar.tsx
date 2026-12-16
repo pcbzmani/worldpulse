@@ -39,6 +39,7 @@ export function FilterBar({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
             className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-200 hover:text-cyan-300 transition"
           >
             <SlidersHorizontal className="h-3.5 w-3.5 text-cyan-400" />
@@ -71,12 +72,14 @@ export function FilterBar({
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {categories.map((cat) => {
-                  const active = activeCategories.size === 0 || activeCategories.has(cat);
+                  const isPressed = activeCategories.has(cat);
+                  const active = activeCategories.size === 0 || isPressed;
                   const style = getCategoryStyle(cat);
                   return (
                     <button
                       key={cat}
                       type="button"
+                      aria-pressed={isPressed}
                       onClick={() => onToggleCategory(cat)}
                       className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium transition"
                       style={{
@@ -104,12 +107,14 @@ export function FilterBar({
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {relations.map((rel) => {
-                  const active = activeRelations.size === 0 || activeRelations.has(rel);
+                  const isPressed = activeRelations.has(rel);
+                  const active = activeRelations.size === 0 || isPressed;
                   const style = getRelationStyle(rel);
                   return (
                     <button
                       key={rel}
                       type="button"
+                      aria-pressed={isPressed}
                       onClick={() => onToggleRelation(rel)}
                       className="flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono-tech text-[10px] font-medium transition"
                       style={{

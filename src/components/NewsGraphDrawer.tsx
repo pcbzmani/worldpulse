@@ -13,8 +13,8 @@ import { CausalGraphCanvas } from './CausalGraphCanvas';
 import {
   formatShortDate,
   getCategoryStyle,
-  getEdgeKey,
   getRelationStyle,
+  isSafeHttpUrl,
   type GraphEdgeData,
   type GraphNodeData,
   type NewsStoryItem,
@@ -46,13 +46,17 @@ export function NewsGraphDrawer({
   // Sync active edge when the user clicks a different news story
   const effectiveEdgeKey = selectedNodeId ? null : selectedEdgeKey ?? story.edgeKey;
 
-  // Build focused 1-hop neighborhood around the selected story's cause & effect nodes
+  // Build focused 1-hop neighborhood around all cause & effect nodes of the selected story
   const subgraph = useMemo(() => {
     if (graphScope === 'full') {
       return { nodes: allNodes, edges: allEdges };
     }
 
-    const coreIds = new Set([story.sourceId, story.targetId]);
+    const coreIds = new Set<string>();
+    for (const link of story.causalLinks) {
+      coreIds.add(link.sourceId);
+      coreIds.add(link.targetId);
+    }
     const relevantEdges = allEdges.filter(
       (e) => coreIds.has(e.source) || coreIds.has(e.target)
     );
@@ -66,22 +70,24 @@ export function NewsGraphDrawer({
       nodes: allNodes.filter((n) => relevantNodeIds.has(n.id)),
       edges: relevantEdges,
     };
-  }, [allEdges, allNodes, graphScope, story.sourceId, story.targetId]);
+  }, [allEdges, allNodes, graphScope, story.causalLinks]);
 
   // Related stories on the active edge (or connected to a clicked node in the graph)
   const relatedStories = useMemo(() => {
     if (selectedNodeId) {
       return allStories
-        .filter((s) => s.sourceId === selectedNodeId || s.targetId === selectedNodeId)
+        .filter((s) =>
+          s.causalLinks.some((l) => l.sourceId === selectedNodeId || l.targetId === selectedNodeId)
+        )
         .slice(0, 6);
     }
     const edgeKey = effectiveEdgeKey ?? story.edgeKey;
-    return allStories.filter((s) => s.edgeKey === edgeKey);
+    return allStories.filter((s) => s.causalLinks.some((l) => l.edgeKey === edgeKey));
   }, [allStories, effectiveEdgeKey, selectedNodeId, story.edgeKey]);
 
-  const srcStyle = getCategoryStyle(story.sourceCategory);
-  const tgtStyle = getCategoryStyle(story.targetCategory);
-  const relStyle = getRelationStyle(story.relation);
+  const activeStoryLink =
+    story.causalLinks.find((l) => l.edgeKey === effectiveEdgeKey) ?? story.causalLinks[0];
+  const hasSafeUrl = isSafeHttpUrl(story.url);
 
   const selectedNodeLabel = useMemo(() => {
     if (!selectedNodeId) return null;
@@ -131,7 +137,7 @@ export function NewsGraphDrawer({
 
           <button
             type="button"
-            onClick={() => onOpenFullGraph(story.edgeKey)}
+            onClick={() => onOpenFullGraph(effectiveEdgeKey ?? story.edgeKey)}
             title="Expand to full-screen graph"
             aria-label="Expand to full-screen graph"
             className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 transition hover:border-slate-700 hover:text-cyan-300"
@@ -163,53 +169,98 @@ export function NewsGraphDrawer({
               {formatShortDate(story.date)}
             </span>
           </div>
-          <a
-            href={story.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-medium text-cyan-300 transition hover:bg-cyan-500/20"
-          >
-            <span>Read Source</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+          {hasSafeUrl && (
+            <a
+              href={story.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+            >
+              <span>Read Source</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
         </div>
 
         <h2 className="font-display text-sm font-bold leading-snug text-slate-50">
           {story.headline}
         </h2>
-        <p className="mt-1 text-xs leading-relaxed text-slate-300">{story.summary}</p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-300">
+          {activeStoryLink?.summary ?? story.summary}
+        </p>
 
-        {/* Causal Equation Strip */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium"
-            style={{
-              backgroundColor: srcStyle.badgeBg,
-              borderColor: srcStyle.badgeBorder,
-              color: srcStyle.text,
-            }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: srcStyle.color }} />
-            {story.sourceLabel}
-          </span>
-          <span
-            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold"
-            style={{ backgroundColor: `${relStyle.color}20`, color: relStyle.color }}
-          >
-            {relStyle.label}
-            <ArrowRight className="h-3 w-3" />
-          </span>
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium"
-            style={{
-              backgroundColor: tgtStyle.badgeBg,
-              borderColor: tgtStyle.badgeBorder,
-              color: tgtStyle.text,
-            }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: tgtStyle.color }} />
-            {story.targetLabel}
-          </span>
+        {/* Causal Equation Strip(s) */}
+        <div className="mt-2.5 flex flex-col gap-1.5">
+          {story.causalLinks.map((link) => {
+            const srcStyle = getCategoryStyle(link.sourceCategory);
+            const tgtStyle = getCategoryStyle(link.targetCategory);
+            const relStyle = getRelationStyle(link.relation);
+            const isActiveLink = link.edgeKey === effectiveEdgeKey;
+            const isMulti = story.causalLinks.length > 1;
+
+            const content = (
+              <>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium"
+                  style={{
+                    backgroundColor: srcStyle.badgeBg,
+                    borderColor: srcStyle.badgeBorder,
+                    color: srcStyle.text,
+                  }}
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: srcStyle.color }}
+                  />
+                  {link.sourceLabel}
+                </span>
+                <span
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold"
+                  style={{ backgroundColor: `${relStyle.color}20`, color: relStyle.color }}
+                >
+                  {relStyle.label}
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium"
+                  style={{
+                    backgroundColor: tgtStyle.badgeBg,
+                    borderColor: tgtStyle.badgeBorder,
+                    color: tgtStyle.text,
+                  }}
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: tgtStyle.color }}
+                  />
+                  {link.targetLabel}
+                </span>
+              </>
+            );
+
+            return isMulti ? (
+              <button
+                key={link.edgeKey}
+                type="button"
+                aria-pressed={isActiveLink}
+                onClick={() => {
+                  setSelectedNodeId(null);
+                  setSelectedEdgeKey(link.edgeKey);
+                }}
+                className={`flex flex-wrap items-center gap-1.5 rounded-lg border px-1.5 py-1 text-left text-[11px] transition ${
+                  isActiveLink
+                    ? 'border-cyan-500/40 bg-cyan-500/10'
+                    : 'border-transparent hover:border-slate-800 hover:bg-slate-900/60'
+                }`}
+              >
+                {content}
+              </button>
+            ) : (
+              <div key={link.edgeKey} className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                {content}
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -231,8 +282,10 @@ export function NewsGraphDrawer({
             setSelectedNodeId(null);
             setSelectedEdgeKey(key ?? story.edgeKey);
             if (key) {
-              const match = allStories.find((s) => s.edgeKey === key);
-              if (match && match.edgeKey !== story.edgeKey) {
+              const match = allStories.find((s) =>
+                s.causalLinks.some((l) => l.edgeKey === key)
+              );
+              if (match && match.id !== story.id) {
                 onSelectStory(match);
               }
             }
@@ -303,5 +356,3 @@ export function NewsGraphDrawer({
     </aside>
   );
 }
-
-export { getEdgeKey };

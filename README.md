@@ -2,6 +2,10 @@
 
 **WorldPulse** is a 100% free-tier web application that ingests global macroeconomic and geopolitical news every day, extracts structured cause-and-effect relationships with Gemini, stores the evolving graph in a versioned static JSON file (`public/data/graph.json`), and visualizes it as an interactive force-directed causal network.
 
+- **Live (Netlify):** https://worldpulse-news-z6g3.netlify.app/
+- **Live (GitHub Pages):** https://pcbzmani.github.io/worldpulse/
+- **Author:** [Manikandan Muthiah](https://manikandanmuthiah.com/)
+
 ## Architecture
 
 - **Zero-cost storage:** All graph state lives in [`public/data/graph.json`](public/data/graph.json) — versioned directly in Git.
@@ -38,7 +42,7 @@ python pipeline/evolve.py
 1. Push this repository to GitHub.
 2. Add your free Gemini API key under **Settings → Secrets and variables → Actions → New repository secret** named `GEMINI_API_KEY`.
 3. Under **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. Trigger **WorldPulse Daily Evolve & Deploy** manually or wait for the 06:00 UTC cron run.
+4. Trigger **WorldPulse Daily News & Deploy** manually or wait for the 06:00 UTC cron run.
 
 ### Netlify (Optional)
-Connect the repository directly to Netlify — [`netlify.toml`](netlify.toml) is preconfigured with the build command (`npm run build`), publish directory (`dist`), SPA fallback, and short-TTL caching for `/data/graph.json`. Every daily commit to `main` triggers an automatic redeploy.
+Connect the repository directly to Netlify — [`netlify.toml`](netlify.toml) is preconfigured with the build command (`npm run build`), publish directory (`dist`), SPA fallback, security headers, and short-TTL caching for `/data/graph.json`. Every daily commit to `main` triggers an automatic redeploy.

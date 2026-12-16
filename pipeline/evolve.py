@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import html
 import json
 import logging
 import os
@@ -217,6 +218,15 @@ def slugify_id(raw: str) -> str:
     return re.sub(r"_+", "_", cleaned)
 
 
+def is_safe_http_url(raw_url: str) -> bool:
+    """Return True only for http:// or https:// URLs with a non-empty host."""
+    try:
+        parsed = urlparse((raw_url or "").strip())
+        return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
+    except Exception:
+        return False
+
+
 def canonicalize_url(raw_url: str) -> str:
     """Strip tracking query parameters and fragments for reliable deduplication."""
     try:
@@ -227,9 +237,10 @@ def canonicalize_url(raw_url: str) -> str:
 
 
 def strip_html(text: str) -> str:
-    """Remove HTML tags and collapse whitespace from RSS descriptions."""
+    """Remove HTML tags, decode HTML entities, and collapse whitespace from RSS descriptions."""
     no_tags = re.sub(r"<[^>]+>", " ", text or "")
-    return re.sub(r"\s+", " ", no_tags).strip()
+    unescaped = html.unescape(no_tags)
+    return re.sub(r"\s+", " ", unescaped).strip()
 
 
 def parse_entry_date(entry: dict) -> datetime | None:
@@ -280,7 +291,7 @@ def fetch_rss_articles(max_articles: int = 55, lookback_hours: int = 48) -> list
         for entry in entries[:15]:
             title = strip_html(entry.get("title", ""))
             link = (entry.get("link") or "").strip()
-            if not title or not link:
+            if not title or not is_safe_http_url(link):
                 continue
 
             norm_url = canonicalize_url(link)
@@ -567,12 +578,17 @@ def merge_claims_into_graph(
         if src_id == tgt_id:
             continue
 
-        norm_url = canonicalize_url(claim.url)
+        raw_url = claim.url.strip()
+        if not is_safe_http_url(raw_url):
+            logger.warning("Skipping claim with invalid/non-HTTP URL: %r", raw_url)
+            continue
+
+        norm_url = canonicalize_url(raw_url)
         event_date = article_dates_by_url.get(norm_url, today_iso)
         history_item = {
             "date": event_date,
             "headline": claim.headline.strip(),
-            "url": claim.url.strip(),
+            "url": raw_url,
             "summary": claim.summary.strip(),
         }
 
@@ -639,9 +655,10 @@ def merge_claims_into_graph(
     ]
 
     nodes.sort(key=lambda n: (-int(n.get("mentions", 0)), n["id"]))
-    edges.sort(
-        key=lambda e: (-int(e.get("weight", 1)), e.get("last_seen", ""), e["source"], e["target"])
-    )
+    # Sort edges by weight descending, then last_seen descending (newest first), then endpoints ascending
+    edges.sort(key=lambda e: (e["source"], e["target"], e.get("relation", "")))
+    edges.sort(key=lambda e: e.get("last_seen", ""), reverse=True)
+    edges.sort(key=lambda e: int(e.get("weight", 1)), reverse=True)
 
     updated_graph = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

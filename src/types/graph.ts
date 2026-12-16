@@ -189,6 +189,30 @@ export function getEdgeKey(edge: Pick<GraphEdgeData, 'source' | 'target' | 'rela
   return `${edge.source}__${edge.relation}__${edge.target}`;
 }
 
+export function isSafeHttpUrl(url?: string): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export interface StoryCausalLink {
+  edgeKey: string;
+  sourceId: string;
+  sourceLabel: string;
+  sourceCategory: NodeCategory;
+  targetId: string;
+  targetLabel: string;
+  targetCategory: NodeCategory;
+  relation: EdgeRelation;
+  weight: number;
+  summary: string;
+  historyCount: number;
+}
+
 export interface NewsStoryItem {
   id: string;
   edgeKey: string;
@@ -206,6 +230,7 @@ export interface NewsStoryItem {
   summary: string;
   publisher: string;
   historyCount: number;
+  causalLinks: StoryCausalLink[];
 }
 
 export function extractPublisher(url: string): string {

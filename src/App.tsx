@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, Flame, RefreshCw } from 'lucide-react';
 import { CausalGraphCanvas } from './components/CausalGraphCanvas';
 import { FilterBar } from './components/FilterBar';
 import { HeaderBar, type AppViewMode } from './components/HeaderBar';
@@ -11,7 +11,24 @@ import {
   extractPublisher,
   getEdgeKey,
   type NewsStoryItem,
+  type StoryCausalLink,
 } from './types/graph';
+
+function normalizeArticleUrlKey(url: string): string | null {
+  try {
+    const parsed = new URL(url.trim());
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    const path = parsed.pathname.replace(/\/+$/, '').toLowerCase();
+    return `${host}${path}`;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeHeadlineKey(headline: string): string {
+  return headline.trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
 export default function App() {
   const { data, loading, error, reload } = useGraphData();
@@ -35,20 +52,20 @@ export default function App() {
     seq: number;
   } | null>(null);
 
-  // Flatten all causal news dispatches sorted chronologically (newest first, then highest weight)
+  // Flatten and deduplicate causal news dispatches (combining multi-edge articles onto one card)
   const allStories = useMemo<NewsStoryItem[]>(() => {
     if (!data) return [];
     const nodeMap = new Map(data.nodes.map((n) => [n.id, n]));
-    const list: NewsStoryItem[] = [];
+    const byArticleKey = new Map<string, NewsStoryItem>();
+    const headlineToArticleKey = new Map<string, string>();
 
     for (const edge of data.edges) {
       const src = nodeMap.get(edge.source);
       const tgt = nodeMap.get(edge.target);
       const edgeKey = getEdgeKey(edge);
 
-      edge.history.forEach((h, idx) => {
-        list.push({
-          id: `${edgeKey}::${h.date}::${idx}`,
+      for (const h of edge.history) {
+        const link: StoryCausalLink = {
           edgeKey,
           sourceId: edge.source,
           sourceLabel: src?.label ?? edge.source,
@@ -58,20 +75,74 @@ export default function App() {
           targetCategory: tgt?.category ?? 'Macro',
           relation: edge.relation,
           weight: edge.weight,
-          date: h.date,
-          headline: h.headline,
-          url: h.url,
           summary: h.summary,
-          publisher: extractPublisher(h.url),
           historyCount: edge.history.length,
-        });
-      });
+        };
+
+        const urlKey = normalizeArticleUrlKey(h.url);
+        const headlineKey = normalizeHeadlineKey(h.headline);
+        const existingKey =
+          (urlKey && byArticleKey.has(urlKey) ? urlKey : undefined) ??
+          headlineToArticleKey.get(headlineKey);
+        const articleKey = existingKey ?? urlKey ?? `${h.date}::${headlineKey}`;
+
+        const existing = byArticleKey.get(articleKey);
+        if (existing) {
+          if (!existing.causalLinks.some((l) => l.edgeKey === edgeKey)) {
+            existing.causalLinks.push(link);
+            existing.causalLinks.sort((a, b) => {
+              if (b.weight !== a.weight) return b.weight - a.weight;
+              return a.edgeKey.localeCompare(b.edgeKey);
+            });
+            const primary = existing.causalLinks[0];
+            existing.edgeKey = primary.edgeKey;
+            existing.sourceId = primary.sourceId;
+            existing.sourceLabel = primary.sourceLabel;
+            existing.sourceCategory = primary.sourceCategory;
+            existing.targetId = primary.targetId;
+            existing.targetLabel = primary.targetLabel;
+            existing.targetCategory = primary.targetCategory;
+            existing.relation = primary.relation;
+            existing.weight = primary.weight;
+            existing.summary = primary.summary;
+            existing.historyCount = primary.historyCount;
+          }
+          if (h.date.localeCompare(existing.date) > 0) {
+            existing.date = h.date;
+          }
+        } else {
+          const item: NewsStoryItem = {
+            id: `story::${articleKey}`,
+            edgeKey: link.edgeKey,
+            sourceId: link.sourceId,
+            sourceLabel: link.sourceLabel,
+            sourceCategory: link.sourceCategory,
+            targetId: link.targetId,
+            targetLabel: link.targetLabel,
+            targetCategory: link.targetCategory,
+            relation: link.relation,
+            weight: link.weight,
+            date: h.date,
+            headline: h.headline,
+            url: h.url,
+            summary: link.summary,
+            publisher: extractPublisher(h.url),
+            historyCount: link.historyCount,
+            causalLinks: [link],
+          };
+          byArticleKey.set(articleKey, item);
+          if (headlineKey) {
+            headlineToArticleKey.set(headlineKey, articleKey);
+          }
+        }
+      }
     }
 
-    return list.sort((a, b) => {
+    return Array.from(byArticleKey.values()).sort((a, b) => {
       const dateCmp = b.date.localeCompare(a.date);
       if (dateCmp !== 0) return dateCmp;
-      return b.weight - a.weight;
+      if (b.weight !== a.weight) return b.weight - a.weight;
+      return b.causalLinks.length - a.causalLinks.length;
     });
   }, [data]);
 
@@ -96,24 +167,33 @@ export default function App() {
     };
   }, [data]);
 
-  // Filter stories for the primary News Feed
+  // Filter stories for the primary News Feed (matching any associated causal link)
   const filteredStories = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allStories.filter((story) => {
       if (
         activeCategories.size > 0 &&
-        !activeCategories.has(story.sourceCategory) &&
-        !activeCategories.has(story.targetCategory)
+        !story.causalLinks.some(
+          (l) => activeCategories.has(l.sourceCategory) || activeCategories.has(l.targetCategory)
+        )
       ) {
         return false;
       }
-      if (activeRelations.size > 0 && !activeRelations.has(story.relation)) {
+      if (
+        activeRelations.size > 0 &&
+        !story.causalLinks.some((l) => activeRelations.has(l.relation))
+      ) {
         return false;
       }
-      if (story.weight < minWeight) return false;
+      if (!story.causalLinks.some((l) => l.weight >= minWeight)) return false;
       if (q) {
-        const haystack =
-          `${story.headline} ${story.summary} ${story.sourceLabel} ${story.targetLabel} ${story.publisher} ${story.sourceCategory} ${story.targetCategory} ${story.relation}`.toLowerCase();
+        const linkText = story.causalLinks
+          .map(
+            (l) =>
+              `${l.summary} ${l.sourceLabel} ${l.targetLabel} ${l.sourceCategory} ${l.targetCategory} ${l.relation}`
+          )
+          .join(' ');
+        const haystack = `${story.headline} ${story.publisher} ${linkText}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
@@ -165,6 +245,26 @@ export default function App() {
     () => allStories.find((s) => s.id === selectedStoryId) ?? null,
     [allStories, selectedStoryId]
   );
+
+  // Global Escape key handler to close NewsGraphDrawer or clear Full Graph selection
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return;
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+      if (viewMode === 'news') {
+        if (selectedStoryId !== null) {
+          setSelectedStoryId(null);
+        }
+      } else if (selectedNodeId !== null || selectedEdgeKey !== null) {
+        setSelectedNodeId(null);
+        setSelectedEdgeKey(null);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [viewMode, selectedStoryId, selectedNodeId, selectedEdgeKey]);
 
   const handleToggleCategory = useCallback((category: string) => {
     setActiveCategories((prev) => {
@@ -357,10 +457,21 @@ export default function App() {
                 if (key) setInspectorOpen(true);
               }}
             />
+            {!inspectorOpen && (
+              <button
+                type="button"
+                onClick={() => setInspectorOpen(true)}
+                aria-label="Open Daily Causal Pulse inspector"
+                className="pointer-events-auto absolute bottom-4 right-4 z-20 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-[#0B1120]/90 px-3 py-2 text-xs font-semibold text-cyan-200 shadow-xl backdrop-blur-md transition hover:border-cyan-400/70 hover:bg-slate-900"
+              >
+                <Flame className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Daily Pulse</span>
+              </button>
+            )}
           </section>
 
           {inspectorOpen && (
-            <div className="fixed inset-y-15 right-0 z-30 w-full max-w-[390px] shadow-2xl lg:static lg:inset-auto lg:z-auto lg:w-[390px] lg:shrink-0 lg:shadow-none">
+            <div className="fixed top-15 bottom-0 right-0 z-30 w-full max-w-[390px] shadow-2xl lg:static lg:inset-auto lg:z-auto lg:w-[390px] lg:shrink-0 lg:shadow-none">
               <InspectorPanel
                 nodes={filteredGraph.nodes}
                 edges={filteredGraph.edges}

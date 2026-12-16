@@ -14,6 +14,7 @@ import {
   getCategoryStyle,
   getEdgeKey,
   getRelationStyle,
+  isSafeHttpUrl,
   type GraphEdgeData,
   type GraphNodeData,
 } from '../types/graph';
@@ -250,15 +251,18 @@ export function InspectorPanel({
                         <span className="font-mono-tech text-[11px] font-medium text-cyan-300">
                           {item.date}
                         </span>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition hover:text-cyan-300"
-                        >
-                          <span>Source</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
+                        {isSafeHttpUrl(item.url) && (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open source article: ${item.headline}`}
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition hover:text-cyan-300"
+                          >
+                            <span>Source</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
                       </div>
                       <h4 className="text-sm font-semibold leading-snug text-slate-100">
                         {item.headline}
@@ -539,6 +543,19 @@ export function InspectorPanel({
           </div>
         )}
       </div>
+
+      {/* Subtle Portfolio Attribution Footer */}
+      <footer className="shrink-0 border-t border-slate-800/80 px-4 py-2.5 text-center text-[11px] text-slate-500">
+        Built by{' '}
+        <a
+          href="https://manikandanmuthiah.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-slate-400 underline decoration-slate-700 underline-offset-4 transition hover:text-cyan-300 hover:decoration-cyan-400/60"
+        >
+          Manikandan Muthiah
+        </a>
+      </footer>
     </aside>
   );
 }

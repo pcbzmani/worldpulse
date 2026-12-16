@@ -31,10 +31,6 @@ interface CausalGraphCanvasProps {
   onSelectEdge: (edgeKey: string | null) => void;
 }
 
-function getEndpointId(endpoint: string | SimNode): string {
-  return typeof endpoint === 'string' ? endpoint : endpoint.id;
-}
-
 export function CausalGraphCanvas({
   nodes,
   edges,
@@ -49,12 +45,46 @@ export function CausalGraphCanvas({
   const containerRef = useRef<HTMLDivElement>(null);
   const fgRef = useRef<ForceGraphMethods | undefined>(undefined);
   const shouldAutoFitRef = useRef(true);
+  const pendingFocusRef = useRef<{ nodeId?: string; edgeKey?: string; seq: number } | null>(null);
+  const appliedFocusSeqRef = useRef<number | null>(null);
+  const hoveredNodeRef = useRef<string | null>(null);
+  const hoveredEdgeRef = useRef<string | null>(null);
 
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [hoveredEdgeKey, setHoveredEdgeKey] = useState<string | null>(null);
   const [showParticles, setShowParticles] = useState(true);
   const [showAllEdgeLabels, setShowAllEdgeLabels] = useState(false);
+
+  const syncCursor = useCallback(() => {
+    if (!containerRef.current) return;
+    containerRef.current.style.cursor =
+      hoveredNodeRef.current || hoveredEdgeRef.current ? 'pointer' : 'grab';
+  }, []);
+
+  // Prevent auto-fit from overriding user pan, zoom, or drag gestures on the canvas
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const cancelAutoFitOnCanvasGesture = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      if (target && target.tagName === 'CANVAS') {
+        shouldAutoFitRef.current = false;
+        pendingFocusRef.current = null;
+      }
+    };
+
+    el.addEventListener('wheel', cancelAutoFitOnCanvasGesture, { passive: true });
+    el.addEventListener('pointerdown', cancelAutoFitOnCanvasGesture, { passive: true });
+    el.addEventListener('touchstart', cancelAutoFitOnCanvasGesture, { passive: true });
+
+    return () => {
+      el.removeEventListener('wheel', cancelAutoFitOnCanvasGesture);
+      el.removeEventListener('pointerdown', cancelAutoFitOnCanvasGesture);
+      el.removeEventListener('touchstart', cancelAutoFitOnCanvasGesture);
+    };
+  }, []);
 
   // Track container dimensions cleanly via ResizeObserver
   useEffect(() => {
@@ -120,12 +150,81 @@ export function CausalGraphCanvas({
     return { nodes: simNodes, links: simLinks };
   }, [nodes, edges]);
 
+  // Helper to apply a pending camera fly-to target once node simulation coordinates exist
+  const applyFocusTarget = useCallback(
+    (target: { nodeId?: string; edgeKey?: string; seq: number }): boolean => {
+      const fg = fgRef.current;
+      if (!fg) return false;
+
+      if (target.nodeId) {
+        const targetNode = graphData.nodes.find((n) => n.id === target.nodeId);
+        if (
+          targetNode &&
+          typeof targetNode.x === 'number' &&
+          typeof targetNode.y === 'number' &&
+          Number.isFinite(targetNode.x) &&
+          Number.isFinite(targetNode.y)
+        ) {
+          fg.centerAt(targetNode.x, targetNode.y, 550);
+          fg.zoom(2.15, 550);
+          appliedFocusSeqRef.current = target.seq;
+          pendingFocusRef.current = null;
+          shouldAutoFitRef.current = false;
+          return true;
+        }
+        return false;
+      }
+
+      if (target.edgeKey) {
+        const targetLink = graphData.links.find((l) => l.id === target.edgeKey);
+        if (targetLink) {
+          const src =
+            typeof targetLink.source === 'object'
+              ? targetLink.source
+              : graphData.nodes.find((n) => n.id === targetLink.sourceId);
+          const tgt =
+            typeof targetLink.target === 'object'
+              ? targetLink.target
+              : graphData.nodes.find((n) => n.id === targetLink.targetId);
+
+          if (
+            src &&
+            tgt &&
+            typeof src.x === 'number' &&
+            typeof src.y === 'number' &&
+            typeof tgt.x === 'number' &&
+            typeof tgt.y === 'number' &&
+            Number.isFinite(src.x) &&
+            Number.isFinite(src.y) &&
+            Number.isFinite(tgt.x) &&
+            Number.isFinite(tgt.y)
+          ) {
+            fg.centerAt((src.x + tgt.x) / 2, (src.y + tgt.y) / 2, 550);
+            fg.zoom(1.85, 550);
+            appliedFocusSeqRef.current = target.seq;
+            pendingFocusRef.current = null;
+            shouldAutoFitRef.current = false;
+            return true;
+          }
+        }
+        return false;
+      }
+
+      return false;
+    },
+    [graphData]
+  );
+
   // Configure spacing forces so nodes spread elegantly and fit cleanly once settled
   useEffect(() => {
     const fg = fgRef.current;
     if (!fg) return;
 
-    shouldAutoFitRef.current = true;
+    const hasUnappliedFocus =
+      pendingFocusRef.current !== null ||
+      (focusTrigger !== null && appliedFocusSeqRef.current !== focusTrigger.seq);
+
+    shouldAutoFitRef.current = !hasUnappliedFocus;
 
     const chargeForce = fg.d3Force('charge') as
       | { strength?: (s: number) => void }
@@ -144,50 +243,29 @@ export function CausalGraphCanvas({
     fg.d3ReheatSimulation();
 
     const timer = window.setTimeout(() => {
+      if (pendingFocusRef.current) {
+        applyFocusTarget(pendingFocusRef.current);
+        return;
+      }
       if (shouldAutoFitRef.current) {
         fg.zoomToFit(450, 105);
       }
     }, 650);
     return () => window.clearTimeout(timer);
-  }, [graphData]);
+    // Intentionally keyed on graphData changes; focusTrigger is handled in its dedicated effect
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graphData, applyFocusTarget]);
 
-  // Smooth camera fly-to when user selects from Search or Inspector
+  // Smooth camera fly-to when user selects from Search, Inspector, or expands from NewsGraphDrawer
   useEffect(() => {
-    if (!focusTrigger || !fgRef.current) return;
-    const fg = fgRef.current;
+    if (!focusTrigger) return;
+    if (appliedFocusSeqRef.current === focusTrigger.seq) return;
 
-    if (focusTrigger.nodeId) {
-      const targetNode = graphData.nodes.find((n) => n.id === focusTrigger.nodeId);
-      if (targetNode && typeof targetNode.x === 'number' && typeof targetNode.y === 'number') {
-        fg.centerAt(targetNode.x, targetNode.y, 550);
-        fg.zoom(2.15, 550);
-      }
-    } else if (focusTrigger.edgeKey) {
-      const targetLink = graphData.links.find((l) => l.id === focusTrigger.edgeKey);
-      if (targetLink) {
-        const src =
-          typeof targetLink.source === 'object'
-            ? targetLink.source
-            : graphData.nodes.find((n) => n.id === targetLink.sourceId);
-        const tgt =
-          typeof targetLink.target === 'object'
-            ? targetLink.target
-            : graphData.nodes.find((n) => n.id === targetLink.targetId);
+    pendingFocusRef.current = focusTrigger;
+    shouldAutoFitRef.current = false;
 
-        if (
-          src &&
-          tgt &&
-          typeof src.x === 'number' &&
-          typeof src.y === 'number' &&
-          typeof tgt.x === 'number' &&
-          typeof tgt.y === 'number'
-        ) {
-          fg.centerAt((src.x + tgt.x) / 2, (src.y + tgt.y) / 2, 550);
-          fg.zoom(1.85, 550);
-        }
-      }
-    }
-  }, [focusTrigger, graphData]);
+    applyFocusTarget(focusTrigger);
+  }, [focusTrigger, applyFocusTarget]);
 
   // Compute highlighted nodes & edges for crisp 1-hop focus mode
   const highlightState = useMemo(() => {
@@ -416,6 +494,8 @@ export function CausalGraphCanvas({
   const handleZoomIn = () => {
     const fg = fgRef.current;
     if (!fg) return;
+    shouldAutoFitRef.current = false;
+    pendingFocusRef.current = null;
     const currentZoom = fg.zoom();
     fg.zoom(currentZoom * 1.35, 300);
   };
@@ -423,22 +503,31 @@ export function CausalGraphCanvas({
   const handleZoomOut = () => {
     const fg = fgRef.current;
     if (!fg) return;
+    shouldAutoFitRef.current = false;
+    pendingFocusRef.current = null;
     const currentZoom = fg.zoom();
     fg.zoom(Math.max(0.35, currentZoom / 1.35), 300);
   };
 
   const handleFitView = () => {
+    shouldAutoFitRef.current = false;
+    pendingFocusRef.current = null;
     fgRef.current?.zoomToFit(450, 85);
   };
 
   const handleResetFocus = () => {
+    shouldAutoFitRef.current = false;
+    pendingFocusRef.current = null;
     onSelectNode(null);
     onSelectEdge(null);
     fgRef.current?.zoomToFit(450, 85);
   };
 
   return (
-    <div ref={containerRef} className="relative h-full w-full overflow-hidden bg-tactical-grid">
+    <div
+      ref={containerRef}
+      className="relative h-full w-full cursor-grab overflow-hidden bg-tactical-grid"
+    >
       <ForceGraph2D
         ref={fgRef}
         width={dimensions.width}
@@ -450,7 +539,15 @@ export function CausalGraphCanvas({
         d3AlphaDecay={0.032}
         d3VelocityDecay={0.35}
         enableNodeDrag
+        onNodeDrag={() => {
+          shouldAutoFitRef.current = false;
+          pendingFocusRef.current = null;
+        }}
         onEngineStop={() => {
+          if (pendingFocusRef.current) {
+            applyFocusTarget(pendingFocusRef.current);
+            return;
+          }
           if (shouldAutoFitRef.current && fgRef.current) {
             shouldAutoFitRef.current = false;
             fgRef.current.zoomToFit(450, 105);
@@ -509,20 +606,22 @@ export function CausalGraphCanvas({
         linkCanvasObject={paintLinkLabel}
         onNodeHover={(rawNode) => {
           const node = rawNode as SimNode | null;
-          setHoveredNodeId(node ? node.id : null);
-          if (containerRef.current) {
-            containerRef.current.style.cursor = node ? 'pointer' : 'grab';
-          }
+          const id = node ? node.id : null;
+          hoveredNodeRef.current = id;
+          setHoveredNodeId(id);
+          syncCursor();
         }}
         onLinkHover={(rawLink) => {
           const link = rawLink as SimLink | null;
-          setHoveredEdgeKey(link ? link.id : null);
-          if (containerRef.current) {
-            containerRef.current.style.cursor = link ? 'pointer' : 'grab';
-          }
+          const id = link ? link.id : null;
+          hoveredEdgeRef.current = id;
+          setHoveredEdgeKey(id);
+          syncCursor();
         }}
         onNodeClick={(rawNode) => {
           const node = rawNode as SimNode;
+          shouldAutoFitRef.current = false;
+          pendingFocusRef.current = null;
           onSelectEdge(null);
           onSelectNode(node.id);
           if (typeof node.x === 'number' && typeof node.y === 'number') {
@@ -531,6 +630,8 @@ export function CausalGraphCanvas({
         }}
         onLinkClick={(rawLink) => {
           const link = rawLink as SimLink;
+          shouldAutoFitRef.current = false;
+          pendingFocusRef.current = null;
           onSelectNode(null);
           onSelectEdge(link.id);
         }}
@@ -640,5 +741,3 @@ export function CausalGraphCanvas({
     </div>
   );
 }
-
-export { getEndpointId };
