@@ -1,23 +1,23 @@
 {
-  "last_updated": "2026-12-16T01:49:50Z",
+  "last_updated": "2026-12-16T16:37:21Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 21
+      "mentions": 22
     },
     {
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
-      "mentions": 16
+      "mentions": 18
     },
     {
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 15
+      "mentions": 16
     },
     {
       "id": "crude_oil",
@@ -29,18 +29,18 @@
       "id": "gold_price",
       "label": "Gold Price",
       "category": "Commodity",
-      "mentions": 10
-    },
-    {
-      "id": "middle_east_tensions",
-      "label": "Middle East Tensions",
-      "category": "Geopolitics",
-      "mentions": 10
+      "mentions": 11
     },
     {
       "id": "us_dollar_index",
       "label": "US Dollar Index (DXY)",
       "category": "Currency",
+      "mentions": 11
+    },
+    {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
       "mentions": 10
     },
     {
@@ -262,6 +262,45 @@
       ]
     },
     {
+      "source": "fed_interest_rate",
+      "target": "tech_stocks",
+      "relation": "PRESSURES",
+      "weight": 5,
+      "last_seen": "2026-12-16",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "headline": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead",
+          "url": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
+          "summary": "Interest rate worries create discount-rate pressures that weigh on high-multiple growth and technology equities."
+        },
+        {
+          "date": "2026-12-14",
+          "headline": "Stocks’ comeback attempt fails as S&P 500 retreats with tech and banks lower: Live updates",
+          "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
+          "summary": "Rising capital costs and financial sector pressures weighed on technology stocks as market momentum faded."
+        },
+        {
+          "date": "2026-12-11",
+          "headline": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week",
+          "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
+          "summary": "Federal Reserve defense of interest rate hikes despite market wobbles put downward pressure on broader equity markets and technology shares."
+        },
+        {
+          "date": "2026-12-10",
+          "headline": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
+          "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories",
+          "summary": "Hawkish Federal Reserve interest rate hikes are increasing borrowing costs and choking off debt lifelines for tech and AI sectors, putting downward pressure on equities."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
+          "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+          "summary": "Higher benchmark interest rates increase borrowing costs and discount future earnings, putting downward pressure on equity markets."
+        }
+      ]
+    },
+    {
       "source": "us_inflation",
       "target": "us_treasury_yields",
       "relation": "DRIVES",
@@ -426,39 +465,6 @@
           "headline": "Dollar Rebound Caps Weekly Upside in Spot Gold",
           "url": "https://www.bloomberg.com/news/articles/2026-12-04/dollar-rebound-caps-gold",
           "summary": "A brief rally in DXY above key technical resistance prompted profit-taking in gold futures."
-        }
-      ]
-    },
-    {
-      "source": "fed_interest_rate",
-      "target": "tech_stocks",
-      "relation": "PRESSURES",
-      "weight": 4,
-      "last_seen": "2026-12-14",
-      "history": [
-        {
-          "date": "2026-12-14",
-          "headline": "Stocks’ comeback attempt fails as S&P 500 retreats with tech and banks lower: Live updates",
-          "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
-          "summary": "Rising capital costs and financial sector pressures weighed on technology stocks as market momentum faded."
-        },
-        {
-          "date": "2026-12-11",
-          "headline": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week",
-          "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
-          "summary": "Federal Reserve defense of interest rate hikes despite market wobbles put downward pressure on broader equity markets and technology shares."
-        },
-        {
-          "date": "2026-12-10",
-          "headline": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
-          "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories",
-          "summary": "Hawkish Federal Reserve interest rate hikes are increasing borrowing costs and choking off debt lifelines for tech and AI sectors, putting downward pressure on equities."
-        },
-        {
-          "date": "2026-12-09",
-          "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
-          "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
-          "summary": "Higher benchmark interest rates increase borrowing costs and discount future earnings, putting downward pressure on equity markets."
         }
       ]
     },
@@ -645,6 +651,36 @@
           "headline": "Stock-market selloff is nearing a critical breaking point, as analysts see few signs of imminent rebound ahead",
           "url": "https://www.marketwatch.com/story/stock-market-selloff-is-nearing-a-critical-breaking-point-as-analysts-see-few-signs-of-imminent-rebound-ahead-b7e7ef52?mod=mw_rss_topstories",
           "summary": "Broad equity selloffs and rising capital costs create headwinds for technology valuations and broader market stability."
+        }
+      ]
+    },
+    {
+      "source": "us_dollar_index",
+      "target": "gold_price",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-15",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "headline": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
+          "url": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
+          "summary": "Persistent strength in the US dollar creates headwinds for precious metals, prompting central bank adjustments in gold reserves."
+        }
+      ]
+    },
+    {
+      "source": "us_inflation",
+      "target": "tech_stocks",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-16",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "headline": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead",
+          "url": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
+          "summary": "Persistent inflation and elevated interest rate concerns have weighed heavily on equity market performance, wiping out earlier gains for tech stocks."
         }
       ]
     }
