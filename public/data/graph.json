@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-17T12:15:09Z",
+  "last_updated": "2026-12-18T11:53:16Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -11,19 +11,31 @@
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
-      "mentions": 18
+      "mentions": 19
     },
     {
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 17
+      "mentions": 18
     },
     {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 14
+      "mentions": 15
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US 10Y Treasury Yields",
+      "category": "Macro",
+      "mentions": 12
+    },
+    {
+      "id": "global_trade_tariffs",
+      "label": "Global Trade Tariffs",
+      "category": "Policy",
+      "mentions": 11
     },
     {
       "id": "gold_price",
@@ -32,28 +44,16 @@
       "mentions": 11
     },
     {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
+      "mentions": 11
+    },
+    {
       "id": "us_dollar_index",
       "label": "US Dollar Index (DXY)",
       "category": "Currency",
       "mentions": 11
-    },
-    {
-      "id": "us_treasury_yields",
-      "label": "US 10Y Treasury Yields",
-      "category": "Macro",
-      "mentions": 11
-    },
-    {
-      "id": "global_trade_tariffs",
-      "label": "Global Trade Tariffs",
-      "category": "Policy",
-      "mentions": 10
-    },
-    {
-      "id": "middle_east_tensions",
-      "label": "Middle East Tensions",
-      "category": "Geopolitics",
-      "mentions": 10
     },
     {
       "id": "china_fiscal_stimulus",
@@ -68,6 +68,18 @@
       "mentions": 8
     },
     {
+      "id": "japanese_yen",
+      "label": "Japanese Yen (JPY)",
+      "category": "Currency",
+      "mentions": 7
+    },
+    {
+      "id": "boj_policy_rate",
+      "label": "Bank of Japan Policy Rate",
+      "category": "Policy",
+      "mentions": 6
+    },
+    {
       "id": "copper_prices",
       "label": "Copper Prices",
       "category": "Commodity",
@@ -78,18 +90,6 @@
       "label": "Emerging Market Equities",
       "category": "Equities",
       "mentions": 6
-    },
-    {
-      "id": "japanese_yen",
-      "label": "Japanese Yen (JPY)",
-      "category": "Currency",
-      "mentions": 6
-    },
-    {
-      "id": "boj_policy_rate",
-      "label": "Bank of Japan Policy Rate",
-      "category": "Policy",
-      "mentions": 5
     },
     {
       "id": "european_natural_gas",
@@ -162,6 +162,87 @@
           "headline": "Hardware Makers Build Buffer Inventories Ahead of Planned Electronics Tariffs",
           "url": "https://www.ft.com/content/hardware-buffer-inventories-tariffs-2026-12-06",
           "summary": "Server and smartphone OEMs pulled forward silicon orders, creating short-term bottlenecks in specialty substrates."
+        }
+      ]
+    },
+    {
+      "source": "boj_policy_rate",
+      "target": "japanese_yen",
+      "relation": "DRIVES",
+      "weight": 5,
+      "last_seen": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "headline": "Japan lifts interest rate again, ending the year with most hikes since 1989",
+          "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+          "summary": "Raising borrowing costs strengthens the Japanese currency as the central bank moves to control inflation."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Yen Strengthens Past 147 per Dollar After Bank of Japan Signals Gradual Rate Hike",
+          "url": "https://www.reuters.com/markets/asia/yen-strengthens-boj-rate-hike-signal-2026-12-09/",
+          "summary": "Stronger spring wage negotiations gave the Bank of Japan room to tighten policy further, narrowing the US-Japan interest rate gap."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Japanese Currency Firms as Tokyo Core Inflation Tops BoJ Forecasts",
+          "url": "https://www.bbc.com/news/business/tokyo-inflation-yen-firms-2026-12-04",
+          "summary": "Upside inflation surprises boosted market odds of an upcoming BoJ hike, propelling yen buying."
+        }
+      ]
+    },
+    {
+      "source": "us_treasury_yields",
+      "target": "tech_stocks",
+      "relation": "PRESSURES",
+      "weight": 5,
+      "last_seen": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
+          "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
+          "summary": "Weaker earnings guidance and valuation pressures in major technology components weigh on broader index futures."
+        },
+        {
+          "date": "2026-12-08",
+          "headline": "Retreat in 10-Year Treasury Yield Fuels Broad Rebound in Cloud and Chipmakers",
+          "url": "https://www.ft.com/content/treasury-yield-drop-fuels-tech-rebound-2026-12-08",
+          "summary": "An 11 bps slide in benchmark 10-year yields eased valuation pressure on high-multiple technology equities."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Bond Sell-Off Lifts 10Y Yields, Dragging Growth Equities Lower",
+          "url": "https://www.reuters.com/markets/us/treasury-yields-pressure-tech-2026-12-04/",
+          "summary": "Rising real yields reduced the present value of distant cash flows, weighing heavily on the Nasdaq Composite."
+        }
+      ]
+    },
+    {
+      "source": "global_trade_tariffs",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 5,
+      "last_seen": "2026-12-17",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "headline": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
+          "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+          "summary": "Protectionist measures and restrictions on imported vehicles raise domestic costs and supply constraints."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Proposed Import Tariffs Raise Pass-Through Inflation Warnings From Retailers",
+          "url": "https://www.reuters.com/markets/us/import-tariffs-inflation-warnings-2026-12-09/",
+          "summary": "Major consumer goods importers signaled that newly proposed customs duties would be passed along to retail shelf prices in early 2027."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Trade Friction and Industrial Tariffs Threaten Goods Disinflation Trend",
+          "url": "https://www.ft.com/content/trade-tariffs-goods-disinflation-2026-12-04",
+          "summary": "Higher landed costs on electronics and industrial inputs introduced fresh upside risk to core goods CPI."
         }
       ]
     },
@@ -334,27 +415,6 @@
       ]
     },
     {
-      "source": "boj_policy_rate",
-      "target": "japanese_yen",
-      "relation": "DRIVES",
-      "weight": 4,
-      "last_seen": "2026-12-09",
-      "history": [
-        {
-          "date": "2026-12-09",
-          "headline": "Yen Strengthens Past 147 per Dollar After Bank of Japan Signals Gradual Rate Hike",
-          "url": "https://www.reuters.com/markets/asia/yen-strengthens-boj-rate-hike-signal-2026-12-09/",
-          "summary": "Stronger spring wage negotiations gave the Bank of Japan room to tighten policy further, narrowing the US-Japan interest rate gap."
-        },
-        {
-          "date": "2026-12-04",
-          "headline": "Japanese Currency Firms as Tokyo Core Inflation Tops BoJ Forecasts",
-          "url": "https://www.bbc.com/news/business/tokyo-inflation-yen-firms-2026-12-04",
-          "summary": "Upside inflation surprises boosted market odds of an upcoming BoJ hike, propelling yen buying."
-        }
-      ]
-    },
-    {
       "source": "china_fiscal_stimulus",
       "target": "copper_prices",
       "relation": "DRIVES",
@@ -418,27 +478,6 @@
       ]
     },
     {
-      "source": "global_trade_tariffs",
-      "target": "us_inflation",
-      "relation": "DRIVES",
-      "weight": 4,
-      "last_seen": "2026-12-09",
-      "history": [
-        {
-          "date": "2026-12-09",
-          "headline": "Proposed Import Tariffs Raise Pass-Through Inflation Warnings From Retailers",
-          "url": "https://www.reuters.com/markets/us/import-tariffs-inflation-warnings-2026-12-09/",
-          "summary": "Major consumer goods importers signaled that newly proposed customs duties would be passed along to retail shelf prices in early 2027."
-        },
-        {
-          "date": "2026-12-04",
-          "headline": "Trade Friction and Industrial Tariffs Threaten Goods Disinflation Trend",
-          "url": "https://www.ft.com/content/trade-tariffs-goods-disinflation-2026-12-04",
-          "summary": "Higher landed costs on electronics and industrial inputs introduced fresh upside risk to core goods CPI."
-        }
-      ]
-    },
-    {
       "source": "us_dollar_index",
       "target": "gold_price",
       "relation": "INVERSELY_IMPACTS",
@@ -456,27 +495,6 @@
           "headline": "Dollar Rebound Caps Weekly Upside in Spot Gold",
           "url": "https://www.bloomberg.com/news/articles/2026-12-04/dollar-rebound-caps-gold",
           "summary": "A brief rally in DXY above key technical resistance prompted profit-taking in gold futures."
-        }
-      ]
-    },
-    {
-      "source": "us_treasury_yields",
-      "target": "tech_stocks",
-      "relation": "PRESSURES",
-      "weight": 4,
-      "last_seen": "2026-12-08",
-      "history": [
-        {
-          "date": "2026-12-08",
-          "headline": "Retreat in 10-Year Treasury Yield Fuels Broad Rebound in Cloud and Chipmakers",
-          "url": "https://www.ft.com/content/treasury-yield-drop-fuels-tech-rebound-2026-12-08",
-          "summary": "An 11 bps slide in benchmark 10-year yields eased valuation pressure on high-multiple technology equities."
-        },
-        {
-          "date": "2026-12-04",
-          "headline": "Bond Sell-Off Lifts 10Y Yields, Dragging Growth Equities Lower",
-          "url": "https://www.reuters.com/markets/us/treasury-yields-pressure-tech-2026-12-04/",
-          "summary": "Rising real yields reduced the present value of distant cash flows, weighing heavily on the Nasdaq Composite."
         }
       ]
     },
@@ -607,6 +625,27 @@
       ]
     },
     {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DISRUPTS",
+      "weight": 2,
+      "last_seen": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+          "summary": "Surging tanker attacks and regional conflict threaten global supply chains, keeping oil prices elevated."
+        },
+        {
+          "date": "2026-12-14",
+          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
+        }
+      ]
+    },
+    {
       "source": "crude_oil",
       "target": "us_treasury_yields",
       "relation": "DRIVES",
@@ -648,21 +687,6 @@
           "headline": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
           "url": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
           "summary": "Persistent strength in the US dollar creates headwinds for precious metals, prompting central bank adjustments in gold reserves."
-        }
-      ]
-    },
-    {
-      "source": "middle_east_tensions",
-      "target": "crude_oil",
-      "relation": "DISRUPTS",
-      "weight": 1,
-      "last_seen": "2026-12-14",
-      "history": [
-        {
-          "date": "2026-12-14",
-          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
-          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
-          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
         }
       ]
     },
