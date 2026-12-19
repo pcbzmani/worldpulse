@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-12-18T11:53:16Z",
+  "last_updated": "2026-12-19T11:22:59Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 22
+      "mentions": 23
     },
     {
       "id": "tech_stocks",
@@ -17,7 +17,7 @@
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 18
+      "mentions": 19
     },
     {
       "id": "crude_oil",
@@ -103,9 +103,15 @@
       "source": "us_inflation",
       "target": "fed_interest_rate",
       "relation": "DRIVES",
-      "weight": 7,
-      "last_seen": "2026-12-10",
+      "weight": 8,
+      "last_seen": "2026-12-18",
       "history": [
+        {
+          "date": "2026-12-18",
+          "headline": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+          "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+          "summary": "Surging core inflation metrics put pressure on central banks to elevate borrowing costs and tighten monetary policy."
+        },
         {
           "date": "2026-12-10",
           "headline": "U.S. consumer prices dip in November, but annual rate still 3.7%",
