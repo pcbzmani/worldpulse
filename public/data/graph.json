@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19T11:22:59Z",
+  "last_updated": "2026-12-20T11:29:50Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -23,7 +23,13 @@
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 15
+      "mentions": 16
+    },
+    {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
+      "mentions": 12
     },
     {
       "id": "us_treasury_yields",
@@ -41,12 +47,6 @@
       "id": "gold_price",
       "label": "Gold Price",
       "category": "Commodity",
-      "mentions": 11
-    },
-    {
-      "id": "middle_east_tensions",
-      "label": "Middle East Tensions",
-      "category": "Geopolitics",
       "mentions": 11
     },
     {
@@ -506,6 +506,33 @@
     },
     {
       "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DISRUPTS",
+      "weight": 3,
+      "last_seen": "2026-12-20",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "headline": "Hezbollah rallies near government HQ as Lebanon power struggle intensifies",
+          "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies?traffic_source=rss",
+          "summary": "Escalating political strife and rallies by Hezbollah near government headquarters in Lebanon heighten regional instability, threatening crucial energy export routes and supplies."
+        },
+        {
+          "date": "2026-12-18",
+          "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+          "summary": "Surging tanker attacks and regional conflict threaten global supply chains, keeping oil prices elevated."
+        },
+        {
+          "date": "2026-12-14",
+          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
       "target": "european_natural_gas",
       "relation": "DISRUPTS",
       "weight": 3,
@@ -627,27 +654,6 @@
           "headline": "Commodity Rebound Poses Fresh Upside Risk to Core Goods PPI",
           "url": "https://www.bloomberg.com/news/articles/2026-12-02/commodity-rebound-core-goods-ppi",
           "summary": "Sustained strength in industrial metals began feeding through to factory gate pricing surveys."
-        }
-      ]
-    },
-    {
-      "source": "middle_east_tensions",
-      "target": "crude_oil",
-      "relation": "DISRUPTS",
-      "weight": 2,
-      "last_seen": "2026-12-18",
-      "history": [
-        {
-          "date": "2026-12-18",
-          "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
-          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
-          "summary": "Surging tanker attacks and regional conflict threaten global supply chains, keeping oil prices elevated."
-        },
-        {
-          "date": "2026-12-14",
-          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
-          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
-          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
         }
       ]
     },
