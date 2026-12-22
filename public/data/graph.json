@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-21T14:00:11Z",
+  "last_updated": "2026-12-22T13:20:57Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -26,27 +26,27 @@
       "mentions": 17
     },
     {
+      "id": "us_treasury_yields",
+      "label": "US 10Y Treasury Yields",
+      "category": "Macro",
+      "mentions": 14
+    },
+    {
       "id": "middle_east_tensions",
       "label": "Middle East Tensions",
       "category": "Geopolitics",
       "mentions": 13
     },
     {
-      "id": "us_treasury_yields",
-      "label": "US 10Y Treasury Yields",
-      "category": "Macro",
-      "mentions": 13
+      "id": "gold_price",
+      "label": "Gold Price",
+      "category": "Commodity",
+      "mentions": 12
     },
     {
       "id": "global_trade_tariffs",
       "label": "Global Trade Tariffs",
       "category": "Policy",
-      "mentions": 11
-    },
-    {
-      "id": "gold_price",
-      "label": "Gold Price",
-      "category": "Commodity",
       "mentions": 11
     },
     {
@@ -660,6 +660,21 @@
           "headline": "Commodity Rebound Poses Fresh Upside Risk to Core Goods PPI",
           "url": "https://www.bloomberg.com/news/articles/2026-12-02/commodity-rebound-core-goods-ppi",
           "summary": "Sustained strength in industrial metals began feeding through to factory gate pricing surveys."
+        }
+      ]
+    },
+    {
+      "source": "us_treasury_yields",
+      "target": "gold_price",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-22",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "headline": "Gold poised for worst year since 2013 and first annual fall in four years",
+          "url": "https://www.theguardian.com/business/2026/dec/22/gold-poised-for-worst-year-since-2013-and-first-annual-fall-in-four-years",
+          "summary": "Persistently high US Treasury yields and shifting macroeconomic safe-haven dynamics have put severe downward pressure on gold prices."
         }
       ]
     },
