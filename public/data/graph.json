@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-12-23T12:59:05Z",
+  "last_updated": "2026-12-24T13:06:19Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 25
+      "mentions": 26
     },
     {
       "id": "tech_stocks",
@@ -17,13 +17,13 @@
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 21
+      "mentions": 22
     },
     {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 17
+      "mentions": 18
     },
     {
       "id": "us_treasury_yields",
@@ -35,7 +35,7 @@
       "id": "middle_east_tensions",
       "label": "Middle East Tensions",
       "category": "Geopolitics",
-      "mentions": 13
+      "mentions": 14
     },
     {
       "id": "global_trade_tariffs",
@@ -103,9 +103,15 @@
       "source": "us_inflation",
       "target": "fed_interest_rate",
       "relation": "DRIVES",
-      "weight": 9,
+      "weight": 10,
       "last_seen": "2026-12-23",
       "history": [
+        {
+          "date": "2026-12-23",
+          "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "summary": "Accelerating core PCE inflation to a three-year high increases pressure on the Federal Reserve to consider further interest rate hikes."
+        },
         {
           "date": "2026-12-23",
           "headline": "Treasury yields are little changed ahead of PCE inflation data",
@@ -141,6 +147,39 @@
           "headline": "Sticky Services Inflation Complicates Fed Rate Trajectory",
           "url": "https://www.ft.com/content/sticky-services-inflation-fed-2026-12-01",
           "summary": "Persistent wage-sensitive inflation components forced central bankers to keep benchmark rates elevated longer than markets anticipated."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DRIVES",
+      "weight": 6,
+      "last_seen": "2026-12-24",
+      "history": [
+        {
+          "date": "2026-12-24",
+          "headline": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
+          "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+          "summary": "Escalated geopolitical conflict and war involving Iran drive soaring oil and gas prices, significantly boosting Western oil company profits."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Brent Crude Jumps 2.8% as Red Sea Shipping Risks Escalate",
+          "url": "https://www.reuters.com/world/middle-east/brent-crude-red-sea-risks-2026-12-09/",
+          "summary": "Renewed maritime security alerts near key transit chokepoints added a geopolitical risk premium to crude oil futures."
+        },
+        {
+          "date": "2026-12-05",
+          "headline": "Oil Traders Price In Supply Disruption Risk Amid Regional Flare-Up",
+          "url": "https://www.cnbc.com/2026/12/05/oil-traders-middle-east-risk.html",
+          "summary": "Tanker rerouting and higher marine insurance premiums tightened prompt physical crude deliveries."
+        },
+        {
+          "date": "2026-12-01",
+          "headline": "Energy Markets Stay Volatile on Diplomatic Uncertainty in Middle East",
+          "url": "https://www.bbc.com/news/business/middle-east-energy-volatility-2026-12-01",
+          "summary": "Fears of supply-corridor bottlenecks kept Brent crude supported above technical averages."
         }
       ]
     },
@@ -402,33 +441,6 @@
           "headline": "Hawkish Fed Dissent Briefly Lifts Greenback Across Major Pairs",
           "url": "https://www.cnbc.com/2026/12/05/dollar-index-fed-dissent.html",
           "summary": "Comments favoring a slower pace of rate cuts reinforced carry demand for the dollar against G10 currencies."
-        }
-      ]
-    },
-    {
-      "source": "middle_east_tensions",
-      "target": "crude_oil",
-      "relation": "DRIVES",
-      "weight": 5,
-      "last_seen": "2026-12-09",
-      "history": [
-        {
-          "date": "2026-12-09",
-          "headline": "Brent Crude Jumps 2.8% as Red Sea Shipping Risks Escalate",
-          "url": "https://www.reuters.com/world/middle-east/brent-crude-red-sea-risks-2026-12-09/",
-          "summary": "Renewed maritime security alerts near key transit chokepoints added a geopolitical risk premium to crude oil futures."
-        },
-        {
-          "date": "2026-12-05",
-          "headline": "Oil Traders Price In Supply Disruption Risk Amid Regional Flare-Up",
-          "url": "https://www.cnbc.com/2026/12/05/oil-traders-middle-east-risk.html",
-          "summary": "Tanker rerouting and higher marine insurance premiums tightened prompt physical crude deliveries."
-        },
-        {
-          "date": "2026-12-01",
-          "headline": "Energy Markets Stay Volatile on Diplomatic Uncertainty in Middle East",
-          "url": "https://www.bbc.com/news/business/middle-east-energy-volatility-2026-12-01",
-          "summary": "Fears of supply-corridor bottlenecks kept Brent crude supported above technical averages."
         }
       ]
     },
