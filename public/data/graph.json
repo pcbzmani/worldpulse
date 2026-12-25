@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T13:06:19Z",
+  "last_updated": "2026-12-25T12:56:54Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -8,22 +8,22 @@
       "mentions": 26
     },
     {
+      "id": "us_inflation",
+      "label": "US Inflation (CPI)",
+      "category": "Macro",
+      "mentions": 23
+    },
+    {
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
       "mentions": 22
     },
     {
-      "id": "us_inflation",
-      "label": "US Inflation (CPI)",
-      "category": "Macro",
-      "mentions": 22
-    },
-    {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 18
+      "mentions": 19
     },
     {
       "id": "us_treasury_yields",
@@ -59,13 +59,13 @@
       "id": "china_fiscal_stimulus",
       "label": "China Fiscal Stimulus",
       "category": "Policy",
-      "mentions": 8
+      "mentions": 9
     },
     {
       "id": "semiconductor_supply",
       "label": "Semiconductor Supply Chain",
       "category": "Geopolitics",
-      "mentions": 8
+      "mentions": 9
     },
     {
       "id": "japanese_yen",
@@ -147,6 +147,39 @@
           "headline": "Sticky Services Inflation Complicates Fed Rate Trajectory",
           "url": "https://www.ft.com/content/sticky-services-inflation-fed-2026-12-01",
           "summary": "Persistent wage-sensitive inflation components forced central bankers to keep benchmark rates elevated longer than markets anticipated."
+        }
+      ]
+    },
+    {
+      "source": "crude_oil",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 6,
+      "last_seen": "2026-12-24",
+      "history": [
+        {
+          "date": "2026-12-24",
+          "headline": "UK faces biggest drop in real wages since Liz Truss premiership, economists warn",
+          "url": "https://www.theguardian.com/money/2026/dec/24/biggest-drop-real-wages-since-liz-truss-economists-warn",
+          "summary": "War-driven surges in oil and gas prices fuel broader cost-of-living pressures and inflationary trends."
+        },
+        {
+          "date": "2026-12-10",
+          "headline": "US inflation steady at 3.7% - here's what is happening with prices",
+          "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
+          "summary": "Lower petrol prices contributed to easing US inflation in November."
+        },
+        {
+          "date": "2026-12-08",
+          "headline": "Elevated Brent Crude Prices Filter Into Freight and Headline CPI Forecasts",
+          "url": "https://www.reuters.com/business/energy/brent-crude-headline-cpi-2026-12-08/",
+          "summary": "Economists revised near-term headline inflation estimates higher as sustained energy costs spilled over into airfare and logistics."
+        },
+        {
+          "date": "2026-12-02",
+          "headline": "Oil Spike Revives Headline Inflation Concerns Across G7 Economies",
+          "url": "https://www.ft.com/content/oil-spike-inflation-g7-2026-12-02",
+          "summary": "Higher refined fuel benchmarks lifted consumer energy sub-indices, threatening to stall disinflation progress."
         }
       ]
     },
@@ -366,33 +399,6 @@
           "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
           "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
           "summary": "Higher benchmark interest rates increase borrowing costs and discount future earnings, putting downward pressure on equity markets."
-        }
-      ]
-    },
-    {
-      "source": "crude_oil",
-      "target": "us_inflation",
-      "relation": "DRIVES",
-      "weight": 5,
-      "last_seen": "2026-12-10",
-      "history": [
-        {
-          "date": "2026-12-10",
-          "headline": "US inflation steady at 3.7% - here's what is happening with prices",
-          "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
-          "summary": "Lower petrol prices contributed to easing US inflation in November."
-        },
-        {
-          "date": "2026-12-08",
-          "headline": "Elevated Brent Crude Prices Filter Into Freight and Headline CPI Forecasts",
-          "url": "https://www.reuters.com/business/energy/brent-crude-headline-cpi-2026-12-08/",
-          "summary": "Economists revised near-term headline inflation estimates higher as sustained energy costs spilled over into airfare and logistics."
-        },
-        {
-          "date": "2026-12-02",
-          "headline": "Oil Spike Revives Headline Inflation Concerns Across G7 Economies",
-          "url": "https://www.ft.com/content/oil-spike-inflation-g7-2026-12-02",
-          "summary": "Higher refined fuel benchmarks lifted consumer energy sub-indices, threatening to stall disinflation progress."
         }
       ]
     },
@@ -684,6 +690,21 @@
           "headline": "Commodity Rebound Poses Fresh Upside Risk to Core Goods PPI",
           "url": "https://www.bloomberg.com/news/articles/2026-12-02/commodity-rebound-core-goods-ppi",
           "summary": "Sustained strength in industrial metals began feeding through to factory gate pricing surveys."
+        }
+      ]
+    },
+    {
+      "source": "semiconductor_supply",
+      "target": "china_fiscal_stimulus",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "headline": "China stocks head for worst week in two months as tighter US chip curbs hit sentiment",
+          "url": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html",
+          "summary": "Tighter U.S. chip restrictions dampen investor sentiment and put downward pressure on Chinese market performance."
         }
       ]
     },
