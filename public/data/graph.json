@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25T12:56:54Z",
+  "last_updated": "2026-12-26T12:17:48Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -8,16 +8,16 @@
       "mentions": 26
     },
     {
+      "id": "tech_stocks",
+      "label": "Tech Stocks (Nasdaq)",
+      "category": "Equities",
+      "mentions": 23
+    },
+    {
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
       "mentions": 23
-    },
-    {
-      "id": "tech_stocks",
-      "label": "Tech Stocks (Nasdaq)",
-      "category": "Equities",
-      "mentions": 22
     },
     {
       "id": "crude_oil",
@@ -41,7 +41,7 @@
       "id": "global_trade_tariffs",
       "label": "Global Trade Tariffs",
       "category": "Policy",
-      "mentions": 12
+      "mentions": 13
     },
     {
       "id": "gold_price",
@@ -59,13 +59,19 @@
       "id": "china_fiscal_stimulus",
       "label": "China Fiscal Stimulus",
       "category": "Policy",
-      "mentions": 9
+      "mentions": 10
     },
     {
       "id": "semiconductor_supply",
       "label": "Semiconductor Supply Chain",
       "category": "Geopolitics",
       "mentions": 9
+    },
+    {
+      "id": "copper_prices",
+      "label": "Copper Prices",
+      "category": "Commodity",
+      "mentions": 7
     },
     {
       "id": "japanese_yen",
@@ -77,12 +83,6 @@
       "id": "boj_policy_rate",
       "label": "Bank of Japan Policy Rate",
       "category": "Policy",
-      "mentions": 6
-    },
-    {
-      "id": "copper_prices",
-      "label": "Copper Prices",
-      "category": "Commodity",
       "mentions": 6
     },
     {
@@ -694,6 +694,42 @@
       ]
     },
     {
+      "source": "global_trade_tariffs",
+      "target": "tech_stocks",
+      "relation": "PRESSURES",
+      "weight": 2,
+      "last_seen": "2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "headline": "China stocks head for worst week in two months as tighter US chip curbs hit sentiment",
+          "url": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html",
+          "summary": "Prospects of tighter U.S. chip restrictions and potential trade escalation weigh heavily on investor sentiment and equity valuations."
+        },
+        {
+          "date": "2026-12-23",
+          "headline": "Trump warns a unanimous chip-export bill could spark a ‘large-scale trade war.’ Here’s how he could still derail it.",
+          "url": "https://www.marketwatch.com/story/trump-warns-a-unanimous-chip-export-bill-could-spark-a-large-scale-trade-war-heres-how-he-could-still-derail-it-a6cd43d8?mod=mw_rss_topstories",
+          "summary": "Escalating trade restrictions and the threat of trade wars over advanced semiconductor exports create headwinds and uncertainty for technology equities."
+        }
+      ]
+    },
+    {
+      "source": "china_fiscal_stimulus",
+      "target": "copper_prices",
+      "relation": "SUPPORTS",
+      "weight": 1,
+      "last_seen": "2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "headline": "Copper faces a $332 billion mining investment gap even as prices slide",
+          "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+          "summary": "Long-term industrial demand expectations driven by manufacturing and stimulus cycles underpin industrial metals despite short-term headwinds."
+        }
+      ]
+    },
+    {
       "source": "semiconductor_supply",
       "target": "china_fiscal_stimulus",
       "relation": "PRESSURES",
@@ -720,21 +756,6 @@
           "headline": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
           "url": "https://www.marketwatch.com/story/the-s-p-500-would-be-trading-at-3-290-if-you-take-out-all-fed-decision-days-e3fc11cc?mod=mw_rss_topstories",
           "summary": "Federal Reserve interest rate decisions and monetary policy actions serve as primary drivers for equity market valuations and long-term stock performance."
-        }
-      ]
-    },
-    {
-      "source": "global_trade_tariffs",
-      "target": "tech_stocks",
-      "relation": "PRESSURES",
-      "weight": 1,
-      "last_seen": "2026-12-23",
-      "history": [
-        {
-          "date": "2026-12-23",
-          "headline": "Trump warns a unanimous chip-export bill could spark a ‘large-scale trade war.’ Here’s how he could still derail it.",
-          "url": "https://www.marketwatch.com/story/trump-warns-a-unanimous-chip-export-bill-could-spark-a-large-scale-trade-war-heres-how-he-could-still-derail-it-a6cd43d8?mod=mw_rss_topstories",
-          "summary": "Escalating trade restrictions and the threat of trade wars over advanced semiconductor exports create headwinds and uncertainty for technology equities."
         }
       ]
     },
