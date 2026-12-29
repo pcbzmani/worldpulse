@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-12-28T15:23:22Z",
+  "last_updated": "2026-12-29T14:25:41Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 27
+      "mentions": 28
     },
     {
       "id": "tech_stocks",
@@ -17,7 +17,7 @@
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 24
+      "mentions": 25
     },
     {
       "id": "crude_oil",
@@ -738,6 +738,21 @@
           "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
           "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
           "summary": "Political pressure mounts for the Federal Reserve to adjust rates amid ongoing concerns over US inflation and monetary policy trajectories."
+        }
+      ]
+    },
+    {
+      "source": "fed_interest_rate",
+      "target": "us_inflation",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2026-12-28",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "summary": "Political criticism mounts against central bank policy as leaders demand lower interest rates amid ongoing inflation and economic pressures."
         }
       ]
     },
