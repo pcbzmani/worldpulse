@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-12-29T14:25:41Z",
+  "last_updated": "2026-12-30T13:32:41Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
       "label": "Fed Interest Rate",
       "category": "Policy",
-      "mentions": 28
+      "mentions": 29
     },
     {
       "id": "tech_stocks",
@@ -26,16 +26,16 @@
       "mentions": 20
     },
     {
-      "id": "middle_east_tensions",
-      "label": "Middle East Tensions",
-      "category": "Geopolitics",
-      "mentions": 15
-    },
-    {
       "id": "us_treasury_yields",
       "label": "US 10Y Treasury Yields",
       "category": "Macro",
-      "mentions": 15
+      "mentions": 17
+    },
+    {
+      "id": "middle_east_tensions",
+      "label": "Middle East Tensions",
+      "category": "Geopolitics",
+      "mentions": 16
     },
     {
       "id": "global_trade_tariffs",
@@ -728,6 +728,42 @@
     },
     {
       "source": "fed_interest_rate",
+      "target": "us_treasury_yields",
+      "relation": "DRIVES",
+      "weight": 2,
+      "last_seen": "2026-12-30",
+      "history": [
+        {
+          "date": "2026-12-30",
+          "headline": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+          "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+          "summary": "Expectations of potential Federal Reserve rate hikes drove Treasury yields higher as traders awaited policy minutes."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
+          "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+          "summary": "Expectations and announcements of Federal Reserve interest rate hikes drive sovereign bond yields higher as monetary policy tightens."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "us_treasury_yields",
+      "relation": "DRIVES",
+      "weight": 1,
+      "last_seen": "2026-12-30",
+      "history": [
+        {
+          "date": "2026-12-30",
+          "headline": "UK house price growth flatlined in 2026 as Iran war drove up borrowing costs",
+          "url": "https://www.theguardian.com/business/2026/dec/30/uk-house-price-growth-flatlined-iran-war-borrowing-costs",
+          "summary": "Geopolitical conflict in the Middle East drove up energy and borrowing costs, pushing sovereign bond yields higher."
+        }
+      ]
+    },
+    {
+      "source": "fed_interest_rate",
       "target": "us_inflation",
       "relation": "INVERSELY_IMPACTS",
       "weight": 1,
@@ -918,21 +954,6 @@
           "headline": "Oil price falls to lowest since August on US-Iran war peace hopes",
           "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
           "summary": "Easing geopolitical hostilities and peace hopes in the Middle East reduced supply disruption fears, pushing crude oil prices down."
-        }
-      ]
-    },
-    {
-      "source": "fed_interest_rate",
-      "target": "us_treasury_yields",
-      "relation": "DRIVES",
-      "weight": 1,
-      "last_seen": "2026-12-09",
-      "history": [
-        {
-          "date": "2026-12-09",
-          "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
-          "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
-          "summary": "Expectations and announcements of Federal Reserve interest rate hikes drive sovereign bond yields higher as monetary policy tightens."
         }
       ]
     }
