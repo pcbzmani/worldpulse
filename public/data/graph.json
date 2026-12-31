@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T13:32:41Z",
+  "last_updated": "2026-12-31T13:47:41Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -23,25 +23,25 @@
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 20
-    },
-    {
-      "id": "us_treasury_yields",
-      "label": "US 10Y Treasury Yields",
-      "category": "Macro",
-      "mentions": 17
+      "mentions": 21
     },
     {
       "id": "middle_east_tensions",
       "label": "Middle East Tensions",
       "category": "Geopolitics",
-      "mentions": 16
+      "mentions": 18
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US 10Y Treasury Yields",
+      "category": "Macro",
+      "mentions": 18
     },
     {
       "id": "global_trade_tariffs",
       "label": "Global Trade Tariffs",
       "category": "Policy",
-      "mentions": 14
+      "mentions": 15
     },
     {
       "id": "gold_price",
@@ -71,7 +71,7 @@
       "id": "copper_prices",
       "label": "Copper Prices",
       "category": "Commodity",
-      "mentions": 7
+      "mentions": 8
     },
     {
       "id": "japanese_yen",
@@ -147,6 +147,51 @@
           "headline": "Sticky Services Inflation Complicates Fed Rate Trajectory",
           "url": "https://www.ft.com/content/sticky-services-inflation-fed-2026-12-01",
           "summary": "Persistent wage-sensitive inflation components forced central bankers to keep benchmark rates elevated longer than markets anticipated."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DISRUPTS",
+      "weight": 6,
+      "last_seen": "2026-12-31",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "headline": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+          "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+          "summary": "Reports of potential US military strikes on Iran heighten geopolitical risk, driving an immediate 6% jump in crude oil futures."
+        },
+        {
+          "date": "2026-12-27",
+          "headline": "Five reasons to be cheerful about a UK economy defying the pessimists",
+          "url": "https://www.theguardian.com/business/2026/dec/27/five-reasons-cheerful-about-uk-economy-defying-pessimists",
+          "summary": "Escalating geopolitical conflicts and military actions in the Middle East risk destabilizing oil supply channels."
+        },
+        {
+          "date": "2026-12-20",
+          "headline": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
+          "url": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html",
+          "summary": "Ongoing conflict and geopolitical friction have shattered confidence in the Strait of Hormuz, prompting strategic oil pipeline investments across the region."
+        },
+        {
+          "date": "2026-12-20",
+          "headline": "Hezbollah rallies near government HQ as Lebanon power struggle intensifies",
+          "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies?traffic_source=rss",
+          "summary": "Escalating political strife and rallies by Hezbollah near government headquarters in Lebanon heighten regional instability, threatening crucial energy export routes and supplies."
+        },
+        {
+          "date": "2026-12-18",
+          "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+          "summary": "Surging tanker attacks and regional conflict threaten global supply chains, keeping oil prices elevated."
+        },
+        {
+          "date": "2026-12-14",
+          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
         }
       ]
     },
@@ -279,45 +324,6 @@
           "headline": "Hardware Makers Build Buffer Inventories Ahead of Planned Electronics Tariffs",
           "url": "https://www.ft.com/content/hardware-buffer-inventories-tariffs-2026-12-06",
           "summary": "Server and smartphone OEMs pulled forward silicon orders, creating short-term bottlenecks in specialty substrates."
-        }
-      ]
-    },
-    {
-      "source": "middle_east_tensions",
-      "target": "crude_oil",
-      "relation": "DISRUPTS",
-      "weight": 5,
-      "last_seen": "2026-12-27",
-      "history": [
-        {
-          "date": "2026-12-27",
-          "headline": "Five reasons to be cheerful about a UK economy defying the pessimists",
-          "url": "https://www.theguardian.com/business/2026/dec/27/five-reasons-cheerful-about-uk-economy-defying-pessimists",
-          "summary": "Escalating geopolitical conflicts and military actions in the Middle East risk destabilizing oil supply channels."
-        },
-        {
-          "date": "2026-12-20",
-          "headline": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
-          "url": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html",
-          "summary": "Ongoing conflict and geopolitical friction have shattered confidence in the Strait of Hormuz, prompting strategic oil pipeline investments across the region."
-        },
-        {
-          "date": "2026-12-20",
-          "headline": "Hezbollah rallies near government HQ as Lebanon power struggle intensifies",
-          "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies?traffic_source=rss",
-          "summary": "Escalating political strife and rallies by Hezbollah near government headquarters in Lebanon heighten regional instability, threatening crucial energy export routes and supplies."
-        },
-        {
-          "date": "2026-12-18",
-          "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
-          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
-          "summary": "Surging tanker attacks and regional conflict threaten global supply chains, keeping oil prices elevated."
-        },
-        {
-          "date": "2026-12-14",
-          "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
-          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
-          "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
         }
       ]
     },
@@ -727,6 +733,27 @@
       ]
     },
     {
+      "source": "middle_east_tensions",
+      "target": "us_treasury_yields",
+      "relation": "DRIVES",
+      "weight": 2,
+      "last_seen": "2026-12-31",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "headline": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
+          "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+          "summary": "Escalating Middle East conflict and surging oil prices fuel inflation anxiety, pushing US 10-year Treasury yields above 5.1%."
+        },
+        {
+          "date": "2026-12-30",
+          "headline": "UK house price growth flatlined in 2026 as Iran war drove up borrowing costs",
+          "url": "https://www.theguardian.com/business/2026/dec/30/uk-house-price-growth-flatlined-iran-war-borrowing-costs",
+          "summary": "Geopolitical conflict in the Middle East drove up energy and borrowing costs, pushing sovereign bond yields higher."
+        }
+      ]
+    },
+    {
       "source": "fed_interest_rate",
       "target": "us_treasury_yields",
       "relation": "DRIVES",
@@ -748,17 +775,17 @@
       ]
     },
     {
-      "source": "middle_east_tensions",
-      "target": "us_treasury_yields",
+      "source": "global_trade_tariffs",
+      "target": "copper_prices",
       "relation": "DRIVES",
       "weight": 1,
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "history": [
         {
-          "date": "2026-12-30",
-          "headline": "UK house price growth flatlined in 2026 as Iran war drove up borrowing costs",
-          "url": "https://www.theguardian.com/business/2026/dec/30/uk-house-price-growth-flatlined-iran-war-borrowing-costs",
-          "summary": "Geopolitical conflict in the Middle East drove up energy and borrowing costs, pushing sovereign bond yields higher."
+          "date": "2026-12-31",
+          "headline": "Copper prices surge as Trump puts 15% tariff on refined product",
+          "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+          "summary": "The imposition of a 15% US tariff on refined copper imports drives a sharp rally in copper futures ahead of implementation."
         }
       ]
     },
