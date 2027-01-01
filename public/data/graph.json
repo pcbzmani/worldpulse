@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31T13:47:41Z",
+  "last_updated": "2027-01-01T14:23:13Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -11,7 +11,7 @@
       "id": "tech_stocks",
       "label": "Tech Stocks (Nasdaq)",
       "category": "Equities",
-      "mentions": 25
+      "mentions": 26
     },
     {
       "id": "us_inflation",
@@ -23,13 +23,13 @@
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 21
+      "mentions": 23
     },
     {
       "id": "middle_east_tensions",
       "label": "Middle East Tensions",
       "category": "Geopolitics",
-      "mentions": 18
+      "mentions": 20
     },
     {
       "id": "us_treasury_yields",
@@ -41,7 +41,7 @@
       "id": "global_trade_tariffs",
       "label": "Global Trade Tariffs",
       "category": "Policy",
-      "mentions": 15
+      "mentions": 17
     },
     {
       "id": "gold_price",
@@ -74,6 +74,12 @@
       "mentions": 8
     },
     {
+      "id": "emerging_market_equities",
+      "label": "Emerging Market Equities",
+      "category": "Equities",
+      "mentions": 7
+    },
+    {
       "id": "japanese_yen",
       "label": "Japanese Yen (JPY)",
       "category": "Currency",
@@ -83,12 +89,6 @@
       "id": "boj_policy_rate",
       "label": "Bank of Japan Policy Rate",
       "category": "Policy",
-      "mentions": 6
-    },
-    {
-      "id": "emerging_market_equities",
-      "label": "Emerging Market Equities",
-      "category": "Equities",
       "mentions": 6
     },
     {
@@ -147,6 +147,51 @@
           "headline": "Sticky Services Inflation Complicates Fed Rate Trajectory",
           "url": "https://www.ft.com/content/sticky-services-inflation-fed-2026-12-01",
           "summary": "Persistent wage-sensitive inflation components forced central bankers to keep benchmark rates elevated longer than markets anticipated."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "crude_oil",
+      "relation": "DRIVES",
+      "weight": 8,
+      "last_seen": "2026-12-31",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "headline": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+          "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+          "summary": "Fears of a renewed military conflict involving Iran have driven crude oil futures to post their biggest annual gain in five years."
+        },
+        {
+          "date": "2026-12-31",
+          "headline": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
+          "summary": "Escalating geopolitical tensions and reports of potential US strikes on Iran caused crude oil prices to jump significantly."
+        },
+        {
+          "date": "2026-12-24",
+          "headline": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
+          "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+          "summary": "Escalated geopolitical conflict and war involving Iran drive soaring oil and gas prices, significantly boosting Western oil company profits."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Brent Crude Jumps 2.8% as Red Sea Shipping Risks Escalate",
+          "url": "https://www.reuters.com/world/middle-east/brent-crude-red-sea-risks-2026-12-09/",
+          "summary": "Renewed maritime security alerts near key transit chokepoints added a geopolitical risk premium to crude oil futures."
+        },
+        {
+          "date": "2026-12-05",
+          "headline": "Oil Traders Price In Supply Disruption Risk Amid Regional Flare-Up",
+          "url": "https://www.cnbc.com/2026/12/05/oil-traders-middle-east-risk.html",
+          "summary": "Tanker rerouting and higher marine insurance premiums tightened prompt physical crude deliveries."
+        },
+        {
+          "date": "2026-12-01",
+          "headline": "Energy Markets Stay Volatile on Diplomatic Uncertainty in Middle East",
+          "url": "https://www.bbc.com/news/business/middle-east-energy-volatility-2026-12-01",
+          "summary": "Fears of supply-corridor bottlenecks kept Brent crude supported above technical averages."
         }
       ]
     },
@@ -225,39 +270,6 @@
           "headline": "Oil Spike Revives Headline Inflation Concerns Across G7 Economies",
           "url": "https://www.ft.com/content/oil-spike-inflation-g7-2026-12-02",
           "summary": "Higher refined fuel benchmarks lifted consumer energy sub-indices, threatening to stall disinflation progress."
-        }
-      ]
-    },
-    {
-      "source": "middle_east_tensions",
-      "target": "crude_oil",
-      "relation": "DRIVES",
-      "weight": 6,
-      "last_seen": "2026-12-24",
-      "history": [
-        {
-          "date": "2026-12-24",
-          "headline": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
-          "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
-          "summary": "Escalated geopolitical conflict and war involving Iran drive soaring oil and gas prices, significantly boosting Western oil company profits."
-        },
-        {
-          "date": "2026-12-09",
-          "headline": "Brent Crude Jumps 2.8% as Red Sea Shipping Risks Escalate",
-          "url": "https://www.reuters.com/world/middle-east/brent-crude-red-sea-risks-2026-12-09/",
-          "summary": "Renewed maritime security alerts near key transit chokepoints added a geopolitical risk premium to crude oil futures."
-        },
-        {
-          "date": "2026-12-05",
-          "headline": "Oil Traders Price In Supply Disruption Risk Amid Regional Flare-Up",
-          "url": "https://www.cnbc.com/2026/12/05/oil-traders-middle-east-risk.html",
-          "summary": "Tanker rerouting and higher marine insurance premiums tightened prompt physical crude deliveries."
-        },
-        {
-          "date": "2026-12-01",
-          "headline": "Energy Markets Stay Volatile on Diplomatic Uncertainty in Middle East",
-          "url": "https://www.bbc.com/news/business/middle-east-energy-volatility-2026-12-01",
-          "summary": "Fears of supply-corridor bottlenecks kept Brent crude supported above technical averages."
         }
       ]
     },
@@ -776,6 +788,21 @@
     },
     {
       "source": "global_trade_tariffs",
+      "target": "emerging_market_equities",
+      "relation": "PRESSURES",
+      "weight": 1,
+      "last_seen": "2027-01-01",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "headline": "China's BYD posts weakest sales growth in six years as competition intensifies",
+          "url": "https://www.cnbc.com/2027/01/01/chinas-byd-weak-sales-growth-as-competition-intensifies.html",
+          "summary": "Rising international trade barriers and protectionist policies threaten key growth drivers for Chinese automakers, putting downward pressure on equities."
+        }
+      ]
+    },
+    {
+      "source": "global_trade_tariffs",
       "target": "copper_prices",
       "relation": "DRIVES",
       "weight": 1,
@@ -786,6 +813,21 @@
           "headline": "Copper prices surge as Trump puts 15% tariff on refined product",
           "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
           "summary": "The imposition of a 15% US tariff on refined copper imports drives a sharp rally in copper futures ahead of implementation."
+        }
+      ]
+    },
+    {
+      "source": "global_trade_tariffs",
+      "target": "tech_stocks",
+      "relation": "DISRUPTS",
+      "weight": 1,
+      "last_seen": "2026-12-31",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "headline": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+          "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+          "summary": "Aggressive tariff increases and trade war escalations disrupt integrated cross-border supply chains and weigh on market sentiment."
         }
       ]
     },
