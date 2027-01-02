@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-01T14:23:13Z",
+  "last_updated": "2027-01-02T12:55:22Z",
   "nodes": [
     {
       "id": "fed_interest_rate",
@@ -17,19 +17,25 @@
       "id": "us_inflation",
       "label": "US Inflation (CPI)",
       "category": "Macro",
-      "mentions": 25
+      "mentions": 26
     },
     {
       "id": "crude_oil",
       "label": "Crude Oil (Brent)",
       "category": "Commodity",
-      "mentions": 23
+      "mentions": 24
     },
     {
       "id": "middle_east_tensions",
       "label": "Middle East Tensions",
       "category": "Geopolitics",
-      "mentions": 20
+      "mentions": 22
+    },
+    {
+      "id": "global_trade_tariffs",
+      "label": "Global Trade Tariffs",
+      "category": "Policy",
+      "mentions": 18
     },
     {
       "id": "us_treasury_yields",
@@ -38,16 +44,10 @@
       "mentions": 18
     },
     {
-      "id": "global_trade_tariffs",
-      "label": "Global Trade Tariffs",
-      "category": "Policy",
-      "mentions": 17
-    },
-    {
       "id": "gold_price",
       "label": "Gold Price",
       "category": "Commodity",
-      "mentions": 12
+      "mentions": 13
     },
     {
       "id": "us_dollar_index",
@@ -199,9 +199,15 @@
       "source": "middle_east_tensions",
       "target": "crude_oil",
       "relation": "DISRUPTS",
-      "weight": 6,
-      "last_seen": "2026-12-31",
+      "weight": 7,
+      "last_seen": "2027-01-02",
       "history": [
+        {
+          "date": "2027-01-02",
+          "headline": "Oil prices could top $100 again, analysts say, amid fresh U.S. strikes on Iran",
+          "url": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html",
+          "summary": "Renewed US and Israeli military strikes against Iran escalate regional conflict, threatening critical Middle Eastern energy supplies and driving up crude oil prices."
+        },
         {
           "date": "2026-12-31",
           "headline": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
@@ -237,6 +243,39 @@
           "headline": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
           "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
           "summary": "Escalating geopolitical threats regarding Iran heighten supply risks and put the Strait of Hormuz oil corridor at the center of conflict."
+        }
+      ]
+    },
+    {
+      "source": "global_trade_tariffs",
+      "target": "us_inflation",
+      "relation": "DRIVES",
+      "weight": 6,
+      "last_seen": "2027-01-01",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "headline": "Trump raises US auto tariffs on Canada in trade war escalation",
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+          "summary": "Increasing trade levies and import tariffs on automobiles raise input and consumer costs, exerting upward pressure on domestic inflation."
+        },
+        {
+          "date": "2026-12-17",
+          "headline": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
+          "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+          "summary": "Protectionist measures and restrictions on imported vehicles raise domestic costs and supply constraints."
+        },
+        {
+          "date": "2026-12-09",
+          "headline": "Proposed Import Tariffs Raise Pass-Through Inflation Warnings From Retailers",
+          "url": "https://www.reuters.com/markets/us/import-tariffs-inflation-warnings-2026-12-09/",
+          "summary": "Major consumer goods importers signaled that newly proposed customs duties would be passed along to retail shelf prices in early 2027."
+        },
+        {
+          "date": "2026-12-04",
+          "headline": "Trade Friction and Industrial Tariffs Threaten Goods Disinflation Trend",
+          "url": "https://www.ft.com/content/trade-tariffs-goods-disinflation-2026-12-04",
+          "summary": "Higher landed costs on electronics and industrial inputs introduced fresh upside risk to core goods CPI."
         }
       ]
     },
@@ -390,33 +429,6 @@
           "headline": "Bond Sell-Off Lifts 10Y Yields, Dragging Growth Equities Lower",
           "url": "https://www.reuters.com/markets/us/treasury-yields-pressure-tech-2026-12-04/",
           "summary": "Rising real yields reduced the present value of distant cash flows, weighing heavily on the Nasdaq Composite."
-        }
-      ]
-    },
-    {
-      "source": "global_trade_tariffs",
-      "target": "us_inflation",
-      "relation": "DRIVES",
-      "weight": 5,
-      "last_seen": "2026-12-17",
-      "history": [
-        {
-          "date": "2026-12-17",
-          "headline": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
-          "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
-          "summary": "Protectionist measures and restrictions on imported vehicles raise domestic costs and supply constraints."
-        },
-        {
-          "date": "2026-12-09",
-          "headline": "Proposed Import Tariffs Raise Pass-Through Inflation Warnings From Retailers",
-          "url": "https://www.reuters.com/markets/us/import-tariffs-inflation-warnings-2026-12-09/",
-          "summary": "Major consumer goods importers signaled that newly proposed customs duties would be passed along to retail shelf prices in early 2027."
-        },
-        {
-          "date": "2026-12-04",
-          "headline": "Trade Friction and Industrial Tariffs Threaten Goods Disinflation Trend",
-          "url": "https://www.ft.com/content/trade-tariffs-goods-disinflation-2026-12-04",
-          "summary": "Higher landed costs on electronics and industrial inputs introduced fresh upside risk to core goods CPI."
         }
       ]
     },
@@ -783,6 +795,21 @@
           "headline": "Dow drops 200 points after Fed forecasts two more hikes next year: Live updates",
           "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
           "summary": "Expectations and announcements of Federal Reserve interest rate hikes drive sovereign bond yields higher as monetary policy tightens."
+        }
+      ]
+    },
+    {
+      "source": "middle_east_tensions",
+      "target": "gold_price",
+      "relation": "SUPPORTS",
+      "weight": 1,
+      "last_seen": "2027-01-02",
+      "history": [
+        {
+          "date": "2027-01-02",
+          "headline": "Oil jumps in offshore trading, bitcoin slides as U.S. and Israel launch new strikes on Iran",
+          "url": "https://www.marketwatch.com/story/oil-prices-climb-bitcoin-slides-as-u-s-and-israel-launch-new-strikes-on-iran-21184e67?mod=mw_rss_topstories",
+          "summary": "Military escalation and geopolitical uncertainty in the Middle East drive investor demand toward traditional safe-haven assets."
         }
       ]
     },
